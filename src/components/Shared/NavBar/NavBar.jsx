@@ -40,7 +40,7 @@ export default function Navbar() {
     } else if (session.user.role === "Admin") {
       return [{ name: "Dashboard", href: "/admin-dashboard" }];
     } else if (session.user.role === "Patient") {
-      return [{ name: "My Appointment", href: "/dashboard/patient" }];
+      return [{ name: "My Appointment", href: "my-appointment" }];
     }
     return [];
   };
@@ -133,19 +133,19 @@ export default function Navbar() {
             <>
               <Link
                 href="/login"
-                className="lg:px-3 md:px-2 py-1 rounded-md border bg-primary cursor-pointer hover:text-white font-medium transition"
+                className="lg:px-3 md:px-2 py-1 rounded-md border bg-primary cursor-pointer hover:text-black text-white font-medium transition"
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className="lg:px-3 md:px-2 py-1 rounded-md border bg-primary cursor-pointer hover:text-white font-medium transition"
+                className="lg:px-3 md:px-2 py-1 rounded-md border bg-primary cursor-pointer hover:text-black text-white font-medium transition"
               >
                 Register
               </Link>
-              <div>
+              {/* <div>
                 <ModeToggle />
-              </div>
+              </div> */}
             </>
           )}
         </div>
