@@ -1,7 +1,6 @@
 "use client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 
@@ -18,38 +17,38 @@ export default function DoctorsCard({ doctor }) {
   };
 
   return (
-    <Card className="shadow-md rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300 w-64 md:w-56 lg:w-60 bg-white dark:bg-gray-800">
-      {/* Full width doctor image */}
-      <div className="relative w-full h-36">
-        <Image
-          src={doctor.profilePicture || "https://i.pravatar.cc/150"}
+    <Card className="shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition-shadow duration-300 bg-white dark:bg-gray-800">
+      {/* Doctor Image */}
+      <div className="relative w-full h-56">
+        <img
+          src={doctor.image || "https://starhospitalsproduction.s3.amazonaws.com/dZmAgKYV2eCfSV8tqxqzOxDYrEqmkfFrnoel3pVo.jpg"}
           alt={doctor.name}
-          fill
-          className="object-cover"
+          className="w-full h-full -mt-12"
         />
       </div>
 
-      <CardContent className="p-3 text-center space-y-1">
-        <h2 className="text-md font-semibold truncate text-gray-900 dark:text-gray-100">
+      <CardContent className="p-4 text-center space-y-2">
+        {/* Doctor Name */}
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 truncate">
           {doctor.name}
         </h2>
+
+        {/* Specialization */}
         <p className="text-sm text-gray-600 dark:text-gray-300 truncate">
           {doctor.specialization}
         </p>
-        <p className="text-xs text-gray-500 dark:text-gray-400">
-          Experience: {doctor.experience}
-        </p>
-        <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
-          Certificates: {doctor.certificates?.join(", ")}
-        </p>
 
-        {/* Button styled for light/dark mode */}
+        {/* Experience */}
+        {doctor.experience && (
+          <p className="text-xs text-gray-500 dark:text-gray-400">
+            Experience: {doctor.experience} years
+          </p>
+        )}
+
+        {/* Book Now Button */}
         <Button
           onClick={handleBookNow}
-          className="mt-2 w-full py-1 rounded-md border transition text-sm
-          bg-white text-green-600 border-green-600
-          hover:bg-green-600 hover:text-white
-          dark:bg-gray-700 dark:text-white dark:border-gray-700 dark:hover:bg-green-600"
+          className="mt-3 w-full py-2 rounded-lg border border-green-600 text-green-600 bg-white hover:bg-green-600 hover:text-white transition-colors duration-300 dark:bg-gray-700 dark:text-white dark:border-gray-600 dark:hover:bg-green-600"
         >
           Book Now
         </Button>
