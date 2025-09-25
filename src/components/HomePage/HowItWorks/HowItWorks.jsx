@@ -33,7 +33,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="py-16 bg-green-50 dark:bg-gray-900">
+    <section className="py-16  dark:bg-gray-900">
       <div className="container mx-auto px-6 md:px-12 text-center">
         {/* Title */}
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-12">

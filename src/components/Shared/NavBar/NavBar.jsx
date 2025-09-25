@@ -42,7 +42,7 @@ export default function Navbar() {
       ]
       : []),
     { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
+    { name: "Contact", href: "#contact" },
   ];
 
   const isActive = (href) => pathname === href;
@@ -50,7 +50,7 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled
-        ? "bg-green-50 dark:bg-gray-900 shadow-md"
+        ? " dark:bg-gray-900 shadow-md"
         : "bg-transparent"
         }`}
     >
@@ -119,7 +119,7 @@ export default function Navbar() {
             <summary className="px-3 py-2 text-sm bg-green-600 hover:bg-green-700 text-white rounded-md cursor-pointer select-none">
               Menu
             </summary>
-            <ul className="absolute right-0 mt-2 w-52 bg-green-50 dark:bg-gray-800 shadow-md rounded-md p-2 grid gap-2 z-50">
+            <ul className="absolute right-0 mt-2 w-52  dark:bg-gray-800 shadow-md rounded-md p-2 grid gap-2 z-50">
               {links.map((link) => (
                 <li key={link.href}>
                   <Link

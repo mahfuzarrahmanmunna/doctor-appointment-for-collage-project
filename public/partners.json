@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Popular Diagnostic Centre",
+    "logo": "https://i.ibb.co.com/7tVJjB1Y/unnamed.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Bangladesh Fertility Hospital",
+    "logo": "https://i.ibb.co.com/s9BpBqy7/bangladesh-fertility-hospital.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Friends Care Hospital",
+    "logo": "https://i.ibb.co.com/1FFDyS7/images.png"
+  },
+  {
+    "id": 4,
+    "name": "Ashoka Rescue",
+    "logo": "https://i.ibb.co.com/Q7PC8xDQ/logo.png"
+  },
+  {
+    "id": 5,
+    "name": "Manipal Hospitals",
+    "logo": "https://i.ibb.co.com/209qSrzJ/Manipal-Hospitals-logo.png"
+  },
+  {
+    "id": 6,
+    "name": "Rushmono Specialized Hospital",
+    "logo": "https://i.ibb.co.com/tMW7ZcMT/logo.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Unity Aid Hospital Ltd.",
+    "logo": "https://i.ibb.co.com/N293WNzv/unity-aid-hospital-ltd.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Physio Zone",
+    "logo": "https://i.ibb.co.com/chLb4wV4/images.jpg"
+  }
+]
