@@ -34,7 +34,7 @@ export default function Navbar() {
           name: "Dashboard",
           href:
             session.user.role === "Doctor"
-              ? "/dashboard/doctor/doctor-appointments"
+              ? "/dashboard/new-doctor"
               : session.user.role === "Patient"
                 ? "/dashboard/patient/all-doctor"
                 : "/admin-dashboard",
