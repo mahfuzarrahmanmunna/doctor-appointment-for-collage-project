@@ -25,8 +25,18 @@ const AmbulanceService = () => {
   };
 
   return (
-    <div className="container mx-auto p-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="container mx-auto p-6">
+      {/* Header Section */}
+      <div className="text-center mb-8">
+        <h2 className="text-3xl font-bold text-gray-800">Ambulance Services</h2>
+        <p className="text-gray-600 mt-2 max-w-2xl mx-auto">
+          We provide quick and reliable ambulance services across Bangladesh. 
+          Choose from advanced, basic, and ICU-equipped ambulances to meet your emergency needs.
+        </p>
+      </div>
+
+      {/* Ambulance Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {currentItems.map(item => (
           <div key={item.id} className="bg-white border rounded-lg shadow p-4">
             <img src={item.image} alt={item.name} className="w-full h-40 object-cover rounded" />
@@ -42,7 +52,7 @@ const AmbulanceService = () => {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex justify-center mt-6 space-x-2">
+        <div className="flex justify-center mt-8 space-x-2">
           <button
             onClick={() => handlePageChange(currentPage - 1)}
             disabled={currentPage === 1}
@@ -54,7 +64,11 @@ const AmbulanceService = () => {
             <button
               key={page}
               onClick={() => handlePageChange(page)}
-              className={`px-3 py-1 rounded ${currentPage === page ? 'bg-blue-500 text-white' : 'bg-gray-200'}`}
+              className={`px-3 py-1 rounded ${
+                currentPage === page
+                  ? 'bg-blue-500 text-white'
+                  : 'bg-gray-200 hover:bg-gray-300'
+              }`}
             >
               {page}
             </button>
