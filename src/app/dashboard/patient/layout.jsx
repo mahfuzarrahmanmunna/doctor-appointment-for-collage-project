@@ -1,131 +1,89 @@
 "use client";
-import {
-  SidebarFooter,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/ui/sidebar";
-import { Calendar, Home, Inbox, Search, Settings, User2 } from "lucide-react";
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from "@/components/ui/sidebar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
-import { ChevronUp } from "lucide-react";
-import { signOut, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
+import { usePathname } from "next/navigation";
 import { redirect } from "next/navigation";
-import { ModeToggle } from "@/components/ui/mode-toggle";
+import Link from "next/link";
 
-const items = [
-  {
-    title: "Home",
-    url: "/",
-    icon: Home,
-  },
-  {
-    title: "Search Doctor",
-    url: "/dashboard/patient/all-doctor",
-    icon: Search,
-  },
-  {
-    title: "Health Assistant",
-    url: "/dashboard/patient/health-assistant",
-    icon: Calendar,
-  },
-  {
-    title: "Profile Details",
-    url: "/dashboard/patient/patient-profile-details",
-    icon: User2,
-  },
-];
+// Lucide Icons
+import {
+  LayoutDashboard,
+  UserCog,
+  Users,
+  CalendarDays,
+  CreditCard,
+  FileText,
+  Ambulance,
+  LogOut,
+} from "lucide-react";
 
-export default function PatientLayout({ children }) {
+export default function DashboardLayout({ children }) {
   const { data: session, status } = useSession();
+  const pathname = usePathname();
+
   if (status === "loading") {
     return <div className="text-center mt-20">Loading...</div>;
   }
+
   if (!session) {
     redirect("/login");
   }
+
   if (session?.user?.role !== "Patient") {
     redirect("/");
   }
 
+  const menuItems = [
+    { label: "Overview", href: "/dashboard/patient", icon: LayoutDashboard },
+    { label: "Bookings", href: "/dashboard/patient/booking", icon: CalendarDays },
+    { label: "Payments", href: "/dashboard/patient/payments", icon: CreditCard },
+    { label: "Doctors", href: "/dashboard/patient/doctors", icon: UserCog },
+    { label: "Patients", href: "/dashboard/patient/patttt", icon: Users },
+    { label: "Ambulance", href: "/dashboard/patient/ambulance", icon: Ambulance },
+  ];
+
   return (
-    <SidebarProvider>
-      <Sidebar collapsible="icon">
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Patient Dashboard</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {items.map((item) => (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild>
-                      <a href={item.url}>
-                        <item.icon />
-                        <span>{item.title}</span>
-                      </a>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <SidebarMenuButton>
-                    <User2 /> {session?.user?.name || "User"}
-                    <ChevronUp className="ml-auto" />
-                  </SidebarMenuButton>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  side="top"
-                  className="w-[--radix-popper-anchor-width]"
+    <main className="min-h-screen flex">
+      {/* Sidebar */}
+      <aside className="w-64 bg-white shadow-md flex flex-col fixed left-0 top-0 h-full p-4">
+        <h2 className="text-2xl font-bold mb-6">🏥 MedAdmin</h2>
+        <ul className="space-y-2 flex-1">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = pathname === item.href;
+
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`flex items-center gap-3 p-2 rounded-lg transition text-[16px] font-semibold ${
+                    isActive
+                      ? "bg-blue-100 text-blue-600 font-medium"
+                      : "hover:bg-blue-50 hover:text-blue-600"
+                  }`}
                 >
-                  <DropdownMenuItem
-                    onClick={() => {
-                      redirect("/dashboard/patient/patient-profile-details");
-                    }}
-                  >
-                    <span>Account</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={() => {
-                      signOut();
-                    }}
-                  >
-                    <span>Sign out</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarFooter>
-      </Sidebar>
-      <main className="w-full">
-        <SidebarTrigger />
-        <div className="w-11/12 mx-auto flex justify-end ">
-          <ModeToggle />
+                  <Icon size={20} />
+                  <span>{item.label}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Logout always bottom */}
+        <div className="mt-auto">
+          <button
+            className="flex items-center gap-3 p-2 w-full text-left rounded-lg hover:bg-red-50 hover:text-red-600 transition"
+            onClick={() => console.log("TODO: add logout")}
+          >
+            <LogOut size={20} />
+            <span>Logout</span>
+          </button>
         </div>
-        {children}
-      </main>
-    </SidebarProvider>
+      </aside>
+
+      {/* Content */}
+      <section className="flex-1 p-6 bg-gray-50 ml-64">{children}</section>
+    </main>
   );
 }

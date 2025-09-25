@@ -5,6 +5,9 @@ import { ThemeProvider } from "@/components/theme-provider";
 import NavBar from "@/components/Shared/NavBar/NavBar";
 import Footer from "@/components/Shared/Footer/Footer";
 import { Toaster } from "@/components/ui/sonner";
+// pages/_app.js or layout.js
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 
 
