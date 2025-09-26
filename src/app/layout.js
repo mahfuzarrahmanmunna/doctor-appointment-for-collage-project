@@ -13,6 +13,7 @@ import "slick-carousel/slick/slick-theme.css";
 
 import NextAuthProvider from "@/providers/NextAuthProvider";
 import Navbar from "@/components/Shared/NavBar/NavBar";
+import AnimatedCursor from "react-animated-cursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +33,24 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
+        <AnimatedCursor
+          showSystemCursor={true}
+          color="#fff"
+          innerSize={8}
+          outerSize={35}
+          innerScale={1}
+          outerScale={1.7}
+          outerAlpha={0}
+          outerStyle={{
+            border: "2px solid rgba(0,150,255,0.8)",
+            backgroundColor: "transparent",
+            borderRadius: "50%",
+          }}
+          innerStyle={{
+            backgroundColor: "rgba(0,150,255,1)",
+            borderRadius: "50%",
+          }}
+        />
         <NextAuthProvider>
           <ThemeProvider
             attribute="class"
