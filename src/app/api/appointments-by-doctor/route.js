@@ -6,23 +6,18 @@ import { NextResponse } from "next/server";
 export async function GET(req) {
   try {
     const url = new URL(req.url);
-    const doctorId = url.searchParams.get("doctorId");
-    if (!doctorId) {
-      return NextResponse.json(
-        { success: false, error: "Missing doctorId parameter" },
-        { status: 400 }
-      );
-    }
+    const email = url.searchParams.get("email"); 
 
     const db = await dbConnect();
+    const collection = db.collection("appointments");
 
-    const appointments = await db
-      .collection("appointments")
-      .find({ doctorId })
-      .sort({ date: 1 })
-      .toArray();
+    let filter = {};
+    if (email && email.trim() !== "") {
+      filter = { email };
+    } 
 
-    // format _id as string
+    const appointments = await collection.find(filter).sort({ date: 1 }).toArray();
+
     const appointmentsFormatted = appointments.map((appt) => ({
       ...appt,
       _id: appt._id.toString(),
@@ -30,7 +25,7 @@ export async function GET(req) {
 
     return NextResponse.json({ success: true, data: appointmentsFormatted });
   } catch (error) {
-    console.error("Error fetching appointments by doctor:", error);
+    console.error("Error fetching appointments:", error);
     return NextResponse.json(
       { success: false, error: "Server error" },
       { status: 500 }

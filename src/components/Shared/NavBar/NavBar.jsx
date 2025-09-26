@@ -13,6 +13,7 @@ export default function Navbar() {
   const [openMenu, setOpenMenu] = useState(false);
   const pathname = usePathname();
   const { data: session, status } = useSession();
+  console.log(session);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -21,7 +22,7 @@ export default function Navbar() {
   }, []);
 
   if (pathname?.startsWith("/dashboard")) {
-    return null; 
+    return null;
   }
 
   const links = [
@@ -47,9 +48,8 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? " dark:bg-gray-900 shadow-md" : "bg-transparent"
-      }`}
+      className={`fixed top-0 w-full z-50 transition-all duration-300 bg-gray-600 ${scrolled ? "bg-gray-500 " : ""
+        }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between h-16">
         {/* Logo */}
@@ -63,13 +63,12 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm lg:text-base transition font-medium ${
-                scrolled
-                  ? isActive(link.href)
-                    ? "text-green-700 dark:text-green-400 font-semibold"
-                    : "hover:text-green-700 dark:hover:text-green-400 text-black dark:text-white"
-                  : "text-black dark:text-white hover:text-gray-700 dark:hover:text-gray-300"
-              }`}
+              className={`text-sm lg:text-base transition font-medium ${scrolled
+                ? isActive(link.href)
+                  ? "text-green-700 dark:text-green-400 font-semibold"
+                  : "hover:text-green-700 dark:hover:text-green-400 text-white"
+                : " text-white hover:text-gray-700 dark:hover:text-gray-300"
+                }`}
             >
               {link.name}
             </Link>
@@ -133,19 +132,19 @@ export default function Navbar() {
             <>
               <Link
                 href="/login"
-                className="lg:px-3 md:px-2 py-1 rounded-md border bg-primary cursor-pointer hover:text-black text-white font-medium transition"
+                className="lg:px-3 md:px-2 py-1 rounded-md border bg-green-500 cursor-pointer hover:text-black text-white font-medium transition"
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className="lg:px-3 md:px-2 py-1 rounded-md border bg-primary cursor-pointer hover:text-black text-white font-medium transition"
+                className="lg:px-3 md:px-2 py-1 rounded-md border bg-green-500 cursor-pointer hover:text-black text-white font-medium transition"
               >
                 Register
               </Link>
-             <div>
+              {/* <div>
                 <ModeToggle />
-              </div> 
+              </div> */}
             </>
           )}
         </div>
@@ -161,11 +160,10 @@ export default function Navbar() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`block px-2 py-1 rounded ${
-                      isActive(link.href)
-                        ? "bg-green-100 dark:bg-green-700 font-semibold"
-                        : "hover:bg-green-100 dark:hover:bg-gray-700"
-                    }`}
+                    className={`block px-2 py-1 rounded ${isActive(link.href)
+                      ? "bg-green-100 dark:bg-green-700 font-semibold"
+                      : "hover:bg-green-100 dark:hover:bg-gray-700"
+                      }`}
                   >
                     {link.name}
                   </Link>

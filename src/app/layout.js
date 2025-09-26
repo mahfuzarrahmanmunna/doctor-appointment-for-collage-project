@@ -14,7 +14,6 @@ import "slick-carousel/slick/slick-theme.css";
 import NextAuthProvider from "@/providers/NextAuthProvider";
 import Navbar from "@/components/Shared/NavBar/NavBar";
 
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -33,7 +32,6 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
-       
         <NextAuthProvider>
           <ThemeProvider
             attribute="class"
