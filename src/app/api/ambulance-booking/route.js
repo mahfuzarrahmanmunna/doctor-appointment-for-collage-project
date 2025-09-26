@@ -32,8 +32,6 @@ export async function POST(req) {
   }
 }
 
-// GET bookings by email query
-// GET bookings by email OR all bookings if email not provided
 export async function GET(req) {
   try {
     const { searchParams } = new URL(req.url);
@@ -48,7 +46,7 @@ export async function GET(req) {
     const bookings = await collection.find(query).toArray();
 
     return new Response(
-      JSON.stringify({ success: true, count: bookings.length, bookings }),
+      JSON.stringify({ success: true, count: bookings.length, data: bookings }),
       { status: 200 }
     );
   } catch (err) {

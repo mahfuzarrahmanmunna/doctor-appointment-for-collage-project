@@ -29,7 +29,7 @@ export default function DashboardLayout({ children }) {
     redirect("/login");
   }
 
-  if (session?.user?.role !== "Patient") {
+  if (session?.user?.role !== "Admin") {
     redirect("/");
   }
 

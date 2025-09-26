@@ -38,7 +38,7 @@ export default function Navbar() {
     if (session.user.role === "Doctor") {
       return [{ name: "Dashboard", href: "/dashboard/new-doctor" }];
     } else if (session.user.role === "Admin") {
-      return [{ name: "Dashboard", href: "/admin-dashboard" }];
+      return [{ name: "Dashboard", href: "/dashboard/patient" }];
     } else if (session.user.role === "Patient") {
       return [{ name: "My Appointment", href: "my-appointment" }];
     }

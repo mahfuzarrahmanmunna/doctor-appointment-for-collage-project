@@ -1,101 +1,89 @@
 "use client";
-import Link from "next/link";
-import { Menu, X, Home, Users, LayoutDashboard, UserCog, LogOut } from "lucide-react";
-import { signOut, useSession } from "next-auth/react";
-import { useState } from "react";
+
+import { useSession } from "next-auth/react";
+import { usePathname } from "next/navigation";
 import { redirect } from "next/navigation";
+import Link from "next/link";
+
+// Lucide Icons
+import {
+  LayoutDashboard,
+  UserCog,
+  Users,
+  CalendarDays,
+  CreditCard,
+  FileText,
+  Ambulance,
+  LogOut,
+} from "lucide-react";
 
 export default function DashboardLayout({ children }) {
-  const [isOpen, setIsOpen] = useState(false);
-  
   const { data: session, status } = useSession();
-  
+  const pathname = usePathname();
+
   if (status === "loading") {
     return <div className="text-center mt-20">Loading...</div>;
   }
+
   if (!session) {
-    redirect('/login')
+    redirect("/login");
   }
+
   if (session?.user?.role !== "Admin") {
-    redirect('/')
+    redirect("/");
   }
 
-
-
-  const navItems = [
-    { href: "/", label: "Home", icon: Home },
-    { href: "/admin-dashboard", label: "Overview", icon: LayoutDashboard },
-    { href: "/admin-dashboard/manage-users", label: "All Users", icon: Users },
-    { href: "/admin-dashboard/manage-profile", label: "Manage Profile", icon: UserCog },
+  const menuItems = [
+    { label: "Overview", href: "/admin-dashboard", icon: LayoutDashboard },
+    { label: "Bookings", href: "/admin-dashboard/booking", icon: CalendarDays },
+    { label: "Payments", href: "/admin-dashboard/payments", icon: CreditCard },
+    { label: "Doctors", href: "/admin-dashboard/doctors", icon: UserCog },
+    { label: "Patients", href: "/admin-dashboard/patttt", icon: Users },
+    { label: "Ambulance", href: "/admin-dashboard/ambulance", icon: Ambulance },
   ];
 
   return (
-    <div className="flex min-h-screen bg-gray-100 text-black dark:bg-black dark:text-white">
-      {/* Sidebar for desktop */}
-      <div className="hidden md:block w-64 bg-white dark:bg-gray-900 shadow-lg p-6 sticky top-0 h-screen">
-        <ul className="space-y-4 pt-10 text-left">
-          {navItems.map(({ href, label, icon: Icon }) => (
-            <li key={href}>
-              <Link
-                href={href}
-                className="flex items-center gap-3 text-blue-600 dark:text-blue-400 hover:underline"
-              >
-                <Icon size={18} /> {label}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <button
-            onClick={() => signOut()}
-            className="flex items-center gap-3 text-red-600 dark:text-red-400">
-               
-              <LogOut size={18} /> LogOut
-            </button>
-          </li>
-        </ul>
-      </div>
+    <main className="min-h-screen flex">
+      {/* Sidebar */}
+      <aside className="w-64 bg-white shadow-md flex flex-col fixed left-0 top-0 h-full p-4">
+        <h2 className="text-2xl font-bold mb-6">🏥 MedAdmin</h2>
+        <ul className="space-y-2 flex-1">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = pathname === item.href;
 
-      {/* Left: Dynamic Page Content */}
-      <div className="flex-1 p-8 overflow-y-auto">{children}</div>
-
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="md:hidden fixed top-4 left-4 z-50 bg-blue-600 text-white p-2 rounded-lg shadow-lg"
-      >
-        {isOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
-
-      {/* Sidebar for mobile */}
-      {isOpen && (
-        <div className="fixed top-0 left-0 w-64 h-full bg-white dark:bg-gray-900 shadow-lg p-6 z-40 md:hidden">
-          <ul className="space-y-4 pt-10 text-left">
-            {navItems.map(({ href, label, icon: Icon }) => (
-              <li key={href}>
+            return (
+              <li key={item.href}>
                 <Link
-                  href={href}
-                  className="flex items-center gap-3 text-blue-600 dark:text-blue-400 hover:underline"
-                  onClick={() => setIsOpen(false)}
+                  href={item.href}
+                  className={`flex items-center gap-3 p-2 rounded-lg transition text-[16px] font-semibold ${
+                    isActive
+                      ? "bg-blue-100 text-blue-600 font-medium"
+                      : "hover:bg-blue-50 hover:text-blue-600"
+                  }`}
                 >
-                  <Icon size={18} /> {label}
+                  <Icon size={20} />
+                  <span>{item.label}</span>
                 </Link>
               </li>
-            ))}
-            <li>
+            );
+          })}
+        </ul>
+
+        {/* Logout always bottom */}
+        <div className="mt-auto">
           <button
-            onClick={() => {
-              signOut({ callbackUrl: "/" });
-            }}
-            className="flex items-center gap-3 text-red-600 dark:text-red-400"
+            className="flex items-center gap-3 p-2 w-full text-left rounded-lg hover:bg-red-50 hover:text-red-600 transition"
+            onClick={() => console.log("TODO: add logout")}
           >
-            <LogOut size={18} /> LogOut
+            <LogOut size={20} />
+            <span>Logout</span>
           </button>
-
-
-            </li>
-          </ul>
         </div>
-      )}
-    </div>
+      </aside>
+
+      {/* Content */}
+      <section className="flex-1 p-6 bg-gray-50 ml-64">{children}</section>
+    </main>
   );
 }
