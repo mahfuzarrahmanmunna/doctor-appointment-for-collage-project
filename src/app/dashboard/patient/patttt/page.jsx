@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 // Sample patients and doctors
 const patientsData = [
@@ -24,6 +24,11 @@ const initialAppointments = [
 
 const Patients = () => {
   const [appointments, setAppointments] = useState(initialAppointments);
+  const [appointment, setAppointment] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [patient, setPatient] = useState([]);
+  console.log(appointment);
+  console.log(patient);
 
   // Handle status update
   const updateStatus = (id, newStatus) => {
@@ -31,6 +36,51 @@ const Patients = () => {
       prev.map((appt) => (appt.id === id ? { ...appt, status: newStatus } : appt))
     );
   };
+
+  useEffect(() => {
+    const fetchDoctors = async () => {
+      try {
+        const res = await fetch("/api/all-appointment", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+        if (!res.ok) {
+          throw new Error("Failed to fetch doctors");
+        }
+        const data = await res.json();
+        setAppointment(data);
+      } catch (error) {
+        console.error("Error fetching doctors:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchDoctors();
+  }, []);
+  useEffect(() => {
+    const fetchDoctors = async () => {
+      try {
+        const res = await fetch("/api/all-patient", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+        if (!res.ok) {
+          throw new Error("Failed to fetch doctors");
+        }
+        const data = await res.json();
+        setPatient(data);
+      } catch (error) {
+        console.error("Error fetching doctors:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchDoctors();
+  }, []);
 
   return (
     <div className="p-5 font-sans">
@@ -80,9 +130,8 @@ const Patients = () => {
                     )}
                     {appt.status !== "pending" && (
                       <span
-                        className={`px-3 py-1 rounded text-white text-sm ${
-                          appt.status === "accepted" ? "bg-green-500" : "bg-red-500"
-                        }`}
+                        className={`px-3 py-1 rounded text-white text-sm ${appt.status === "accepted" ? "bg-green-500" : "bg-red-500"
+                          }`}
                       >
                         {appt.status}
                       </span>
