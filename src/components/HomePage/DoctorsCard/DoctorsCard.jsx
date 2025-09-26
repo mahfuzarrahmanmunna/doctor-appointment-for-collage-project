@@ -19,7 +19,7 @@ export default function DoctorsCard({ doctor }) {
         <img
           src={doctor.image || "https://starhospitalsproduction.s3.amazonaws.com/dZmAgKYV2eCfSV8tqxqzOxDYrEqmkfFrnoel3pVo.jpg"}
           alt={doctor.name}
-          className="w-full h-full -mt-12"
+          className="w-full h-full -mt-12" 
         />
       </div>
 
