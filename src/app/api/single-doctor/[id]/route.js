@@ -25,7 +25,7 @@ export async function GET(req, { params }) {
 
     return new Response(JSON.stringify(doctor), {
       status: 200,
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" }, 
     });
   } catch (err) {
     console.error("Error fetching doctor:", err);
