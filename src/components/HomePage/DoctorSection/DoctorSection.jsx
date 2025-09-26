@@ -25,6 +25,7 @@ export default function DoctorSection() {
     };
     fetchDoctors();
   }, []);
+  console.log(doctors);
 
   const filteredDoctors =
     selectedSpec === "All"
@@ -58,10 +59,9 @@ export default function DoctorSection() {
               key={spec}
               onClick={() => setSelectedSpec(spec)}
               className={`cursor-pointer text-lg font-medium rounded p-2 transition
-                ${
-                  selectedSpec === spec
-                    ? "bg-green-600 text-white"
-                    : "hover:bg-green-500 hover:text-white"
+                ${selectedSpec === spec
+                  ? "bg-green-600 text-white"
+                  : "hover:bg-green-500 hover:text-white"
                 }`}
             >
               {spec}

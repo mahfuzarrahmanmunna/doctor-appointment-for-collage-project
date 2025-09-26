@@ -3,12 +3,13 @@ import Image from "next/image";
 
 const DoctorCard = ({ doctor }) => {
   if (!doctor) return null;
+  console.log(doctor);
 
   return (
     <div className="w-full max-w-2xl bg-gradient-to-br from-white to-gray-50 shadow-2xl rounded-4xl p-10 border border-gray-200 hover:scale-105 transition-transform duration-300">
-      
+
       <div className="flex items-center space-x-8">
-        <Image
+        <img
           src={doctor.profilePicture}
           alt={doctor.name}
           width={120}

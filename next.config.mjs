@@ -10,7 +10,7 @@ const nextConfig = {
     return [
       {
         source: "/api/:path*", // Local fetch like /api/all-doctor
-        destination: "https://doctor-appointment-system-ruby-six.vercel.app/api/:path*", // Backend URL
+        destination: "https://appointment-management-system-black.vercel.app/api/:path*", // Backend URL
       },
     ];
   },
