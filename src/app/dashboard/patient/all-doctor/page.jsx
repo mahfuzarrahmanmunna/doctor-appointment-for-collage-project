@@ -52,7 +52,7 @@ const AllDoctorPage = () => {
             });
     }, []);
 
-    // Handle search & sorting
+    // Handle search & sorting 
     useEffect(() => {
         let result = [...doctors];
 
