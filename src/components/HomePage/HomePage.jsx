@@ -4,10 +4,11 @@ import HowItWorks from './HowItWorks/HowItWorks'
 import PatientFeedback from './PatientFeedback/PatientFeedback'
 import WhyDocNow from './WhyDocNow/WhyDocNow'
 import FAQSection from './FAQSection/FAQSection'
-import ContactUs from './ContactUs/ContactUs'
+// import ContactUs from './ContactUs/ContactUs'
 import DoctorSection from './DoctorSection/DoctorSection'
 import AmbulanceService from './ambulance-service/AmbulanceService'
 import Partners from './our-partner/OurPartner'
+import CounDwon from './CounDwon/CounDwon'
 
 export default function HomePage() {
 
@@ -17,6 +18,7 @@ export default function HomePage() {
       <section className="pb-16">
         <Banner />
       </section>
+      <CounDwon/>
       {/* DoctorSection */}
       <section className="pb-16">
            <DoctorSection />
@@ -34,13 +36,15 @@ export default function HomePage() {
       </section>
 
        {/* PatientFeedback Section */}
-      <section className="mt-16">
-        <PatientFeedback/>
-      </section>
+      
 
        {/* WhyDocNow Section */}
-      <section className="mt-16">
+      <section className="mt-24">
         <WhyDocNow/>
+      </section>
+
+      <section className="mt-16">
+        <PatientFeedback/>
       </section>
 
       {/* FAQ Section
@@ -50,7 +54,7 @@ export default function HomePage() {
 
       {/* ContactUs Section */}
       <section className="mt-16">
-        <ContactUs/>
+        {/* <ContactUs/> */}
       </section>
     </div>
   )

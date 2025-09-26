@@ -20,8 +20,8 @@ useEffect(() => {
         const data = await res.json();
         setDoctors(data);
 
-        const specs = ["All", ...new Set(data.map(doc => doc.specialization))];
-        setSpecializations(specs);
+        // const specs = ["All", ...new Set(data.map(doc => doc.specialization))];
+        // setSpecializations(specs);
       } catch (err) {
         console.error("Error fetching doctors:", err);
       }
@@ -43,7 +43,7 @@ useEffect(() => {
     centerMode: true,
     centerPadding: "0px",
     autoplay: true,         
-    autoplaySpeed: 2000, 
+    autoplaySpeed: 3000, 
     responsive: [
       { breakpoint: 1024, settings: { slidesToShow: 2 } },
       { breakpoint: 768, settings: { slidesToShow: 1 } },
@@ -72,7 +72,7 @@ useEffect(() => {
           </p>
           <Button
             onClick={() => router.push("/doctors")}
-            className="bg-green-600 hover:bg-green-700 text-white mt-4"
+            className="bg-green-600 hover:bg-green-700 text-white mt-4 py-4"
           >
             Learn More
           </Button>

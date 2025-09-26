@@ -10,7 +10,7 @@ const Partners = () => {
   }, []);
 
   return (
-    <div className="container mx-auto py-10">
+    <div className="max-w-7xl mx-auto py-10">
       <h2 className="text-2xl font-bold text-center">Our Partners</h2>
       <p className="text-center text-gray-500 mb-6">
         We pride in ourselves for some of our partners
