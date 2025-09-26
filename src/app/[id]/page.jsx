@@ -130,7 +130,7 @@ export default function DoctorDetails() {
         <div className="w-full lg:w-1/2 bg-white dark:bg-gray-800 shadow-lg rounded-2xl p-6">
           <img
             src={
-              doctor.image ||
+              doctor.profilePicture ||
               "https://starhospitalsproduction.s3.amazonaws.com/dZmAgKYV2eCfSV8tqxqzOxDYrEqmkfFrnoel3pVo.jpg"
             }
             alt={doctor.name}
