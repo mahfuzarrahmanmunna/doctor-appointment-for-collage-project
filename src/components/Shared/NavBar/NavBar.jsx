@@ -143,9 +143,9 @@ export default function Navbar() {
               >
                 Register
               </Link>
-              {/* <div>
+             <div>
                 <ModeToggle />
-              </div> */}
+              </div> 
             </>
           )}
         </div>

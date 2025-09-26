@@ -1,28 +1,35 @@
 "use client";
 import React, { useState } from "react";
+import Link from "next/link"; // for navigation
 
 const Appointments = () => {
-  // sample demo data
+  // sample demo data with address & age
   const [appointments, setAppointments] = useState([
     {
-      id: "#APT202501",
+      id: "APT202501",
       patient: "John Doe",
+      age: 32,
       date: "2025-09-25",
       time: "10:30 AM",
+      address: "123 Main Street, Dhaka",
       status: "Pending",
     },
     {
-      id: "#APT202502",
+      id: "APT202502",
       patient: "Sarah Lee",
+      age: 27,
       date: "2025-09-26",
       time: "2:00 PM",
+      address: "45 Park Avenue, Chittagong",
       status: "Pending",
     },
     {
-      id: "#APT202503",
+      id: "APT202503",
       patient: "Michael Brown",
+      age: 40,
       date: "2025-09-27",
       time: "4:15 PM",
+      address: "67 Lake Road, Rangpur",
       status: "Confirmed",
     },
   ]);
@@ -52,8 +59,10 @@ const Appointments = () => {
                 <th className="px-4 py-3">SL No</th>
                 <th className="px-4 py-3">Booking ID</th>
                 <th className="px-4 py-3">Patient Name</th>
+                <th className="px-4 py-3">Age</th>
                 <th className="px-4 py-3">Date</th>
                 <th className="px-4 py-3">Time</th>
+                <th className="px-4 py-3">Address</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Action</th>
               </tr>
@@ -69,8 +78,10 @@ const Appointments = () => {
                     {appt.id}
                   </td>
                   <td className="px-4 py-3">{appt.patient}</td>
+                  <td className="px-4 py-3">{appt.age}</td>
                   <td className="px-4 py-3">{appt.date}</td>
                   <td className="px-4 py-3">{appt.time}</td>
+                  <td className="px-4 py-3">{appt.address}</td>
                   <td className="px-4 py-3">
                     <span
                       className={`px-2 py-1 rounded text-xs font-medium ${
@@ -101,9 +112,19 @@ const Appointments = () => {
                         </button>
                       </>
                     )}
-                    {appt.status !== "Pending" && (
+
+                    {appt.status === "Confirmed" && (
+                      <Link
+                        href={`/dashboard/new-doctor/appointments/${appt.id}`}
+                        className="px-3 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600 transition"
+                      >
+                        Write Prescription
+                      </Link>
+                    )}
+
+                    {appt.status === "Rejected" && (
                       <span className="text-gray-400 italic text-xs">
-                        Action Taken
+                        Appointment Rejected
                       </span>
                     )}
                   </td>
