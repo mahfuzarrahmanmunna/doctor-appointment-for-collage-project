@@ -33,21 +33,21 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="py-16  dark:bg-gray-900">
-      <div className="container mx-auto px-6 md:px-12 text-center">
+    <section className="  dark:bg-gray-900">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
         {/* Title */}
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-12">
           How It Works
         </h2>
 
         {/* Steps Grid */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
             <Card
               key={step.id}
-              className="flex flex-col items-center p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-md hover:shadow-lg transition text-center"
+              className="flex flex-col text-center items-center p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-md hover:shadow-lg transition "
             >
-              <CardHeader className="flex flex-col items-center mb-4">
+              <CardHeader className="flex flex-col items-center   w-full">
                 <div className="flex items-center justify-center w-16 h-16 rounded-full bg-green-100 dark:bg-green-700 mb-2">
                   {step.icon}
                 </div>

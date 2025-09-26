@@ -1,87 +1,49 @@
-import React, { useEffect, useState } from 'react';
+import React from "react";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { PhoneCall } from "lucide-react";
 
 const AmbulanceService = () => {
-  const [ambulance, setAmbulance] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 6;
-
-  useEffect(() => {
-    fetch('/ambulance.json')
-      .then(res => res.json())
-      .then(data => setAmbulance(data))
-      .catch(err => console.error('Failed to load ambulance data:', err));
-  }, []);
-
-  // Pagination logic
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentItems = ambulance.slice(indexOfFirstItem, indexOfLastItem);
-  const totalPages = Math.ceil(ambulance.length / itemsPerPage);
-
-  const handlePageChange = (page) => {
-    if (page >= 1 && page <= totalPages) {
-      setCurrentPage(page);
-    }
-  };
-
   return (
-    <div className="container mx-auto p-6">
-      {/* Header Section */}
-      <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-gray-800">Ambulance Services</h2>
-        <p className="text-gray-600 mt-2 max-w-2xl mx-auto">
-          We provide quick and reliable ambulance services across Bangladesh. 
-          Choose from advanced, basic, and ICU-equipped ambulances to meet your emergency needs.
-        </p>
-      </div>
+    <div className="max-w-7xl mx-auto  ">
+      <div className="grid md:grid-cols-2 gap-10 items-center bg-white shadow-lg rounded-2xl p-6">
+        {/* Left Image */}
+        <div>
+          <h2 className="text-3xl font-bold text-gray-800 mb-4">
+            Emergency Ambulance Service
+          </h2>
+          <p className="text-gray-600 mb-6 leading-relaxed">
+            We provide 24/7 emergency ambulance services with professional
+            medical staff and fully equipped vehicles. Your safety is our top
+            priority. Fast response, reliable, and always ready to help.
+          </p>
 
-      {/* Ambulance Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {currentItems.map(item => (
-          <div key={item.id} className="bg-white border rounded-lg shadow p-4">
-            <img src={item.image} alt={item.name} className="w-full h-40 object-cover rounded" />
-            <h2 className="text-xl font-semibold mt-2">{item.name}</h2>
-            <p><strong>Location:</strong> {item.location}</p>
-            <p><strong>Vehicle Type:</strong> {item.vehicle_type}</p>
-            <p><strong>Contact:</strong> {item.contact}</p>
-            <p><strong>Price per km:</strong> {item.price_per_km} BDT</p>
-            <p><strong>Availability:</strong> {item.availability}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex justify-center mt-8 space-x-2">
-          <button
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-            className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
-          >
-            Prev
+          <div className="flex items-center gap-4">
+            <button className="bg-red-600 cursor-pointer text-white px-6 py-2 rounded-lg shadow-md hover:bg-red-700 transition">
+            Emergency    Book Now
           </button>
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-            <button
-              key={page}
-              onClick={() => handlePageChange(page)}
-              className={`px-3 py-1 rounded ${
-                currentPage === page
-                  ? 'bg-blue-500 text-white'
-                  : 'bg-gray-200 hover:bg-gray-300'
-              }`}
+           <Button
+              onClick={() => (window.location.href = "tel:+880123456789")}
+              className="bg-white text-red-600 hover:bg-gray-100 flex items-center gap-2 border"
             >
-              {page}
-            </button>
-          ))}
-          <button
-            onClick={() => handlePageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-            className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
-          >
-            Next
-          </button>
+              <PhoneCall className="w-5 h-5" />
+              Call Now: +880 1234 567 89
+            </Button>
+          </div>
+          
         </div>
-      )}
+        <div className="w-full h-[300px] relative">
+          <Image
+            src="https://i.ibb.co.com/N2xn55sR/road-ambulance.webp"
+            alt="Ambulance Service"
+            fill
+            className="object-cover rounded-xl"
+          />
+        </div>
+
+        {/* Right Content */}
+        
+      </div>
     </div>
   );
 };
