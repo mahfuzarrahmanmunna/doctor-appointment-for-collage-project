@@ -35,7 +35,7 @@ export default function LoginPage() {
   //   }
   //   else if (session?.user?.role = "Admin") {
   //     router.push("/dashboard/patient");
-  //   }
+  //   } 
   // }
   if (session) {
     router.push("/");
