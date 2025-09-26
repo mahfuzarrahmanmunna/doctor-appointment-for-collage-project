@@ -9,11 +9,7 @@ export default function DoctorsCard({ doctor }) {
   const { data: session } = useSession();
 
   const handleBookNow = () => {
-    if (session) {
       router.push(`/doctor-profile-details/${doctor._id}`);
-    } else {
-      router.push("/login");
-    }
   };
 
   return (
