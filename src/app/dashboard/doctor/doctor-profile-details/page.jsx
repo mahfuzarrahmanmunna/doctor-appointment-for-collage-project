@@ -20,7 +20,7 @@ import { toast } from "sonner";
 
 export default function DoctorProfileDetails() {
   const { data: session } = useSession()
-  const [loading,setLoading]=useState(true)
+  const [loading, setLoading] = useState(true)
   const [user, setUser] = useState({})
   const [editing, setEditing] = useState(false);
   const [editingFees, setEditingFees] = useState(false);
@@ -67,12 +67,17 @@ export default function DoctorProfileDetails() {
       toast.success("user updated!!");
       setEditing(false);
       reset()
-    }else{
+    } else {
       toast.error("update failed!")
     }
 
   };
-  if(loading) return <p className="text-center">Loading.....</p>
+  if (loading) return <div className="flex flex-col justify-center items-center h-screen bg-gray-50">
+    {/* Spinner */}
+    <div className="w-16 h-16 border-4 border-green-500 border-dashed rounded-full animate-spin mb-4"></div>
+    {/* Text */}
+    <p className="text-gray-700 text-lg font-medium">Loading, please wait...</p>
+  </div>
 
   return (
     <div className="max-w-5xl mx-auto p-6 pt-20 min-h-screen">

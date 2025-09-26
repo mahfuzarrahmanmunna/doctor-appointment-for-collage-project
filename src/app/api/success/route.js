@@ -3,7 +3,7 @@ import dbConnect from "@/lib/dbConnect";
 
 async function handleSuccess(req) {
     try {
-        const baseUrl = "http://localhost:3000/" || "https://appointment-management-system-black.vercel.app/";
+        const baseUrl = "http://localhost:3000/";
         let tran_id;
 
         if (req.method === "POST") {

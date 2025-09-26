@@ -21,7 +21,7 @@ export default function DoctorDetails() {
   });
   const [message, setMessage] = useState("");
 
-  
+
 
   // Pre-fill form with logged in user data
   useEffect(() => {
@@ -58,56 +58,59 @@ export default function DoctorDetails() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
- const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  if (!session) {
-    router.push("/login"); 
-    return;
-  }
+    if (!session) {
+      router.push("/login");
+      return;
+    }
 
-  const appointmentData = {
-    doctorId: id,
-    ...form,
-  };
+    const appointmentData = {
+      doctorId: id,
+      ...form,
+    };
 
-  try {
-    const res = await fetch("/api/book-appointment", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(appointmentData),
-    });
-
-    if (res.ok) {
-      Swal.fire({
-        icon: 'success',
-        title: 'Appointment booked successfully!',
-        timer: 2000,
-        showConfirmButton: false,
+    try {
+      const res = await fetch("/api/book-appointment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(appointmentData),
       });
-      setForm({ ...form, date: "", phone: "", note: "" }); // reset partial form
-    } else {
+
+      if (res.ok) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Appointment booked successfully!',
+          timer: 2000,
+          showConfirmButton: false,
+        });
+        setForm({ ...form, date: "", phone: "", note: "" }); // reset partial form
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'Failed to book appointment.',
+        });
+      }
+    } catch (err) {
+      console.error(err);
       Swal.fire({
         icon: 'error',
-        title: 'Failed to book appointment.',
+        title: 'Error submitting form.',
+        text: err.message,
       });
     }
-  } catch (err) {
-    console.error(err);
-    Swal.fire({
-      icon: 'error',
-      title: 'Error submitting form.',
-      text: err.message,
-    });
-  }
-};
+  };
 
 
 
   if (status === "loading" || loading) {
     return (
-      <div className="max-w-7xl mx-auto p-6 text-center text-lg font-medium">
-        Loading...
+      <div className="flex flex-col justify-center items-center h-screen bg-gray-50">
+        {/* Spinner */}
+        <div className="w-16 h-16 border-4 border-green-500 border-dashed rounded-full animate-spin mb-4"></div>
+        {/* Text */}
+        <p className="text-gray-700 text-lg font-medium">Loading, please wait...</p>
       </div>
     );
   }
