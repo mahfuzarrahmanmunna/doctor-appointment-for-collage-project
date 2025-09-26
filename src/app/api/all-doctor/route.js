@@ -1,3 +1,5 @@
+"use server"
+
 import dbConnect from "@/database/dbConnect";
 
 export async function GET() {

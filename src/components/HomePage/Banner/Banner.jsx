@@ -1,54 +1,94 @@
 "use client";
 
-import React from "react";
-import { useRouter } from "next/navigation";
+import React, { useEffect, useState } from "react";
+import Slider from "react-slick";
 import { Button } from "@/components/ui/button";
-import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import DoctorsCard from "../DoctorsCard/DoctorsCard";
 
-const Banner = () => {
+
+
+
+const DoctorBannerSlick = () => {
+  
+const [doctors, setDoctors] = useState([]);
+
+useEffect(() => {
+    const fetchDoctors = async () => {
+      try {
+        const res = await fetch("/api/all-doctor");
+        const data = await res.json();
+        setDoctors(data);
+
+        // const specs = ["All", ...new Set(data.map(doc => doc.specialization))];
+        // setSpecializations(specs);
+      } catch (err) {
+        console.error("Error fetching doctors:", err);
+      }
+    };
+    fetchDoctors();
+  }, []);
   const router = useRouter();
-  const { data: session, status } = useSession();
 
-  const handleBook = () => {
-    if (status === "loading") return; // still checking session
-    if (!session) {
-      router.push("/login"); // not logged in
-    } else {
-      router.push("/dashboard/patient/all-doctor"); // logged in
-    }
+  const handleBook = (doctorName) => {
+    router.push(`/dashboard/patient/book/${doctorName}`);
+  };
+
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    centerMode: true,
+    centerPadding: "0px",
+    autoplay: true,         
+    autoplaySpeed: 3000, 
+    responsive: [
+      { breakpoint: 1024, settings: { slidesToShow: 2 } },
+      { breakpoint: 768, settings: { slidesToShow: 1 } },
+    ],
   };
 
   return (
+
     <section
-      className="relative w-full min-h-[400px] sm:min-h-[600px] md:min-h-screen flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-12 py-12 sm:py-20 bg-cover bg-center"
-      style={{
-        backgroundImage: "url('/BANNER_PIC.jpg')",
-      }}
+      className="relative w-full min-h-[800px] flex items-center px-6 md:px-12 py-12 bg-cover bg-center"
+      style={{ backgroundImage: "url('/BANNER_PIC.jpg') " }}
     >
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
 
-      {/* Content */}
-      <div className="relative max-w-3xl text-white space-y-6 sm:space-y-8 px-2 sm:px-4 md:px-8">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold leading-tight drop-shadow-lg">
-          Your Health, Our Priority
-        </h1>
-        <p className="text-base sm:text-lg md:text-xl font-medium max-w-2xl mx-auto drop-shadow-md">
-          Book appointments with trusted doctors anytime, anywhere.  
-          Access top healthcare professionals at your fingertips.
-        </p>
+      <div className="relative w-full  max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+        {/* Left Text */}
+        <div className="text-white text-center md:text-left max-w- space-y-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold drop-shadow-md leading-snug">
+            <span className="text-green-400">Your Wellbeing,</span>
+            Our Commitment
+          </h1>
 
-        {/* Shadcn Button */}
-        <Button
-          onClick={handleBook}
-          size="lg"
-          className="bg-green-600 hover:bg-green-700 text-white shadow-lg"
-        >
-          Book Appointment
-        </Button>
+          <p className="text-lg md:text-xl drop-shadow-md"> Book appointments with trusted doctors anytime, anywhere.
+            Book appointments with trusted doctors anytime, anywhere.
+          </p>
+          <Button
+            onClick={() => router.push("/doctors")}
+            className="bg-green-600 hover:bg-green-700 text-white mt-4 py-4"
+          >
+            Learn More
+          </Button>
+        </div>
+
+        {/* Right Doctor Cards Carousel */}
+        <div className="w-full md:w-[400px]">
+          <Slider {...settings}>
+            {doctors.map(doc => (
+                            <DoctorsCard key={doc._id} doctor={doc} />
+            ))}
+          </Slider>
+        </div>
       </div>
     </section>
   );
 };
 
-export default Banner;
+export default DoctorBannerSlick;

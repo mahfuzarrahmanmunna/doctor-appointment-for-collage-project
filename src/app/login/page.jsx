@@ -45,7 +45,7 @@ export default function LoginPage() {
       if (response.ok) {
         form.reset();
         toast.success("Logged In successfully");
-        //router.push("/");
+        router.push("/");
       } else {
         toast.error(response.error || "FAILED to Log In");
       }

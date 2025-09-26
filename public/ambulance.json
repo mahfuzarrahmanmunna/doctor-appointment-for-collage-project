@@ -1,0 +1,167 @@
+[
+  {
+    "id": 1,
+    "name": "RapidCare Ambulance",
+    "contact": "+8801700000001",
+    "location": "Rangpur",
+    "vehicle_type": "Advanced Life Support",
+    "availability": "24/7",
+    "distance_km": 5,
+    "price_per_km": 50,
+    "image": "https://i.ibb.co.com/N2xn55sR/road-ambulance.webp"
+  },
+  {
+    "id": 2,
+    "name": "LifeLine Ambulance",
+    "contact": "+8801700000002",
+    "location": "Dhaka",
+    "vehicle_type": "Basic Life Support",
+    "availability": "24/7",
+    "distance_km": 3,
+    "price_per_km": 40,
+    "image": "https://i.ibb.co.com/JRRG5LtQ/vira-ambulance-service-talegaon-dabhade-town-talegaon-dabhade-dead-body-ambulance-services-o5mpu9nu5.jpg"
+  },
+  {
+    "id": 3,
+    "name": "HealthFirst Ambulance",
+    "contact": "+8801700000003",
+    "location": "Chittagong",
+    "vehicle_type": "ICU Equipped",
+    "availability": "24/7",
+    "distance_km": 8,
+    "price_per_km": 70,
+    "image": "https://i.ibb.co.com/5hTyF7Dy/force-traveller-ambulance-50802.jpg"
+  },
+  {
+    "id": 4,
+    "name": "QuickAid Ambulance",
+    "contact": "+8801700000004",
+    "location": "Khulna",
+    "vehicle_type": "Basic Life Support",
+    "availability": "24/7",
+    "distance_km": 4,
+    "price_per_km": 45,
+    "image": "https://i.ibb.co.com/xS2VYZ51/SDP-HEADER-Avellino-M-AV-Image-Lib-Ballarat-12.jpg"
+  },
+  {
+    "id": 5,
+    "name": "EmergencyPlus Ambulance",
+    "contact": "+8801700000005",
+    "location": "Sylhet",
+    "vehicle_type": "Advanced Life Support",
+    "availability": "24/7",
+    "distance_km": 6,
+    "price_per_km": 55,
+    "image": "https://i.ibb.co.com/dxPF6Nb/1726715161571.jpg"
+  },
+  {
+    "id": 6,
+    "name": "SafeRide Ambulance",
+    "contact": "+8801700000006",
+    "location": "Rajshahi",
+    "vehicle_type": "ICU Equipped",
+    "availability": "24/7",
+    "distance_km": 7,
+    "price_per_km": 60,
+    "image": "https://i.ibb.co.com/rfzxvLDF/DSC-7949-3-scaled.jpg"
+  },
+  {
+    "id": 7,
+    "name": "CarePlus Ambulance",
+    "contact": "+8801700000007",
+    "location": "Barisal",
+    "vehicle_type": "Basic Life Support",
+    "availability": "24/7",
+    "distance_km": 4,
+    "price_per_km": 42,
+    "image": "https://i.ibb.co.com/rfzxvLDF/DSC-7949-3-scaled.jpg"
+  },
+  {
+    "id": 8,
+    "name": "MediVan Ambulance",
+    "contact": "+8801700000008",
+    "location": "Comilla",
+    "vehicle_type": "Advanced Life Support",
+    "availability": "24/7",
+    "distance_km": 6,
+    "price_per_km": 50,
+    "image": "https://i.ibb.co.com/Y4DBtVsS/highresolution-image-toy-emergency-ambulance-600nw-2473893755.webp"
+  },
+  {
+    "id": 9,
+    "name": "TrustCare Ambulance",
+    "contact": "+8801700000009",
+    "location": "Narayanganj",
+    "vehicle_type": "Basic Life Support",
+    "availability": "24/7",
+    "distance_km": 5,
+    "price_per_km": 40,
+    "image": "https://i.ibb.co.com/tMc1Qk8t/20b1161278105e385da8e464cc954347.jpg"
+  },
+  {
+    "id": 10,
+    "name": "HopeLine Ambulance",
+    "contact": "+8801700000010",
+    "location": "Mymensingh",
+    "vehicle_type": "ICU Equipped",
+    "availability": "24/7",
+    "distance_km": 9,
+    "price_per_km": 65,
+    "image": "https://i.ibb.co.com/Sw8Xf8vG/responding-ambulance-1200w.jpg"
+  },
+  {
+    "id": 11,
+    "name": "MetroMedic Ambulance",
+    "contact": "+8801700000011",
+    "location": "Dhaka",
+    "vehicle_type": "Advanced Life Support",
+    "availability": "24/7",
+    "distance_km": 2,
+    "price_per_km": 52,
+    "image": "https://i.ibb.co.com/PvXWf0P2/ambulance-on-emergency-call-motion-600nw-2442117241.webp"
+  },
+  {
+    "id": 12,
+    "name": "PrimeAid Ambulance",
+    "contact": "+8801700000012",
+    "location": "Gazipur",
+    "vehicle_type": "Basic Life Support",
+    "availability": "24/7",
+    "distance_km": 6,
+    "price_per_km": 45,
+    "image": "https://i.ibb.co.com/6RLVN9nd/108-ambulance.jpg"
+  },
+  {
+    "id": 13,
+    "name": "VitalCare Ambulance",
+    "contact": "+8801700000013",
+    "location": "Sylhet",
+    "vehicle_type": "ICU Equipped",
+    "availability": "24/7",
+    "distance_km": 10,
+    "price_per_km": 70,
+    "image": "https://i.ibb.co.com/8n3fVwQF/pritam-ambulance-services-jadavpur-kolkata-icu-ambulance-services-8rlimlskn2.jpg"
+  },
+  {
+    "id": 14,
+    "name": "HealthBridge Ambulance",
+    "contact": "+8801700000014",
+    "location": "Jessore",
+    "vehicle_type": "Basic Life Support",
+    "availability": "24/7",
+    "distance_km": 5,
+    "price_per_km": 44,
+    "image": "https://i.ibb.co.com/3mcLJf8Q/jyoti-ambulance-service-panipat-ambulance-services-nqme8f74ul.jpg"
+  },
+  {
+    "id": 15,
+    "name": "PulseLine Ambulance",
+    "contact": "+8801700000015",
+    "location": "Bogura",
+    "vehicle_type": "Advanced Life Support",
+    "availability": "24/7",
+    "distance_km": 3,
+    "price_per_km": 48,
+    "image": "https://i.ibb.co.com/DBSh8Zh/Whats-App-Image-2023-01-18-at-04-46-01-1.webp"
+  }
+]

@@ -31,8 +31,8 @@ const feedbacks = [
 
 export default function PatientFeedback() {
   return (
-    <section className="py-24 bg-green-50 dark:bg-gray-900">
-      <div className="container mx-auto px-6 md:px-12 text-center">
+    <section className="py-16  dark:bg-gray-900">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
         {/* Section Title */}
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
           Patient Feedback

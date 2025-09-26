@@ -9,7 +9,7 @@ import {
 
 export default function FAQSection() {
   return (
-    <section className="py-16 bg-green-50 dark:bg-gray-900">
+    <section className="py-16  dark:bg-gray-900">
       <div className="container mx-auto px-6 md:px-12">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-6 text-center">
           Have Any Questions?
