@@ -9,7 +9,7 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: "/api/:path*", // Local fetch like /api/all-doctor
+        source: "/api/:path*", 
         destination: "https://appointment-management-system-black.vercel.app/api/:path*", // Backend URL
       },
     ];
