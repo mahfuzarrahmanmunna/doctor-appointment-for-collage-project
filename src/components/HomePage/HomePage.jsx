@@ -3,12 +3,13 @@ import Banner from './Banner/Banner'
 import HowItWorks from './HowItWorks/HowItWorks'
 import PatientFeedback from './PatientFeedback/PatientFeedback'
 import WhyDocNow from './WhyDocNow/WhyDocNow'
-import FAQSection from './FAQSection/FAQSection'
+// import FAQSection from './FAQSection/FAQSection'
 // import ContactUs from './ContactUs/ContactUs'
 import DoctorSection from './DoctorSection/DoctorSection'
 import AmbulanceService from './ambulance-service/AmbulanceService'
 import Partners from './our-partner/OurPartner'
 import CounDwon from './CounDwon/CounDwon'
+// import ContactUs from './ContactUs/ContactUs'
 
 export default function HomePage() {
 
