@@ -18,7 +18,6 @@ export async function POST(req) {
       updatedAt: new Date(),
       
     };
-
     const result = await db.collection("appointments").insertOne(appointmentData);
 
     return new Response(JSON.stringify({ success: true, id: result.insertedId }), {

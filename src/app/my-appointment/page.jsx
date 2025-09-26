@@ -2,15 +2,18 @@
 
 import React, { useEffect, useState } from "react";
 import { useSession, signIn } from "next-auth/react";
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
 
 export default function MyAppointments() {
   const { data: session, status } = useSession();
   const [appointments, setAppointments] = useState([]);
   const [ambulances, setAmbulances] = useState([]);
+  const [prescriptions, setPrescriptions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [ambulanceError, setAmbulanceError] = useState("");
-  const [view, setView] = useState("table"); // "table" or "card"
+  const [prescriptionError, setPrescriptionError] = useState("");
 
   // Date + Time formatting
   const formatDateTime = (dateString) => {
@@ -39,16 +42,10 @@ export default function MyAppointments() {
           `/api/appointments-by-email?email=${encodeURIComponent(session.user.email)}`
         );
         const data = await res.json();
-
-        if (data.success) {
-          setAppointments(data.data || []);
-          setError("");
-        } else {
-          setError(data.error || "Failed to fetch appointments");
-        }
+        if (data.success) setAppointments(data.data || []);
+        else setError(data.error || "Failed to fetch appointments");
       } catch (err) {
         setError("Error fetching appointments");
-        console.error(err);
       }
     };
 
@@ -58,32 +55,91 @@ export default function MyAppointments() {
           `/api/ambulance-booking?email=${encodeURIComponent(session.user.email)}`
         );
         const data = await res.json();
-
-        if (data.success && Array.isArray(data.data)) {
-          setAmbulances(data.data);
-          setAmbulanceError("");
-        } else {
-          setAmbulances([]);
-          setAmbulanceError(data.error || "Failed to fetch ambulance bookings");
-        }
+        if (data.success && Array.isArray(data.data)) setAmbulances(data.data);
+        else setAmbulanceError(data.error || "Failed to fetch ambulance bookings");
       } catch (err) {
         setAmbulances([]);
         setAmbulanceError("Error fetching ambulance bookings");
-        console.error(err);
+      }
+    };
+
+    const fetchPrescriptions = async () => {
+      try {
+        const res = await fetch(`/api/prescriptions?email=p@gmail.com`);
+        const data = await res.json();
+        if (data.success && Array.isArray(data.data)) setPrescriptions(data.data);
+        else setPrescriptionError(data.error || "Failed to fetch prescriptions");
+      } catch (err) {
+        setPrescriptions([]);
+        setPrescriptionError("Error fetching prescriptions");
       }
     };
 
     const fetchData = async () => {
-      await Promise.all([fetchAppointments(), fetchAmbulanceBookings()]);
+      await Promise.all([fetchAppointments(), fetchAmbulanceBookings(), fetchPrescriptions()]);
       setLoading(false);
     };
 
     fetchData();
   }, [session, status]);
 
-  if (status === "loading" || loading) {
-    return <div className="p-6 text-center">Loading your appointments...</div>;
-  }
+  // 🔹 Download Prescription as PDF
+  const downloadPrescriptionPDF = (prescription) => {
+    const doc = new jsPDF();
+
+    doc.setFontSize(16);
+    doc.text("DocNow Hospital", 14, 20);
+    doc.setFontSize(12);
+    doc.text("Prescription", 14, 28);
+    doc.text(`Doctor: ${prescription.doctorName}`, 14, 36);
+    doc.text(`Patient: ${prescription.patientEmail}`, 14, 44);
+    
+
+    const rows = prescription.medicines.map((m, i) => [i + 1, m.name, m.power, m.instruction, m.duration]);
+
+    autoTable(doc, {
+      startY: 60,
+      head: [["#", "Medicine", "Power", "Instruction", "Duration"]],
+      body: rows,
+    });
+
+    doc.text(`Signature:  ${prescription.doctorName}`, 14, doc.lastAutoTable.finalY + 20);
+    doc.text(`Date: ${new Date(prescription.createdAt).toLocaleDateString()}`, 14, 52);
+
+    doc.save(`Prescription_${prescription._id}.pdf`);
+  };
+
+  // 🔹 Download Prescription as Image
+  const downloadPrescriptionImage = (prescription) => {
+    const doc = new jsPDF("p", "mm", "a4");
+
+    doc.setFontSize(16);
+    doc.text("DocNow Hospital", 14, 20);
+    doc.setFontSize(12);
+    doc.text("Prescription", 14, 28);
+    doc.text(`Doctor: ${prescription.doctorName}`, 14, 36);
+    doc.text(`Patient: ${prescription.patientEmail}`, 14, 44);
+    doc.text(`Date: ${new Date(prescription.createdAt).toLocaleDateString()}`, 14, 52);
+
+    const rows = prescription.medicines.map((m, i) => [i + 1, m.name, m.power, m.instruction, m.duration]);
+
+    autoTable(doc, {
+      startY: 60,
+      head: [["#", "Medicine", "Power", "Instruction", "Duration"]],
+      body: rows,
+    });
+
+    doc.text("Signature: ____________________", 14, doc.lastAutoTable.finalY + 20);
+
+    const imageData = doc.output("dataurlstring");
+    const link = document.createElement("a");
+    link.href = imageData;
+    link.download = `Prescription_${prescription._id}.png`;
+    link.click();
+  };
+
+  // ---------- UI ----------
+  if (status === "loading" || loading) return <div className="p-6 text-center">Loading your data...</div>;
 
   if (error) {
     return (
@@ -100,103 +156,106 @@ export default function MyAppointments() {
       </div>
     );
   }
-console.log(appointments);
-  return (
-    <div className="max-w-5xl mx-auto p-6 mt-20">
-      <h1 className="text-3xl font-bold mb-6 text-center">My Appointments</h1>
 
-      {/* View Toggle Buttons */}
-     
+  return (
+    <div className="max-w-6xl mx-auto p-6 mt-20">
+      <h1 className="text-3xl font-bold mb-6 text-center">My Records</h1>
 
       {/* ---------- Appointments Section ---------- */}
+      <h2 className="text-2xl font-semibold mb-4 text-center">My Appointments</h2>
       {appointments.length === 0 ? (
         <p className="text-center mb-10">No appointments found.</p>
-      ) : view === "table" ? (
+      ) : (
         <div className="overflow-x-auto mb-10">
-          <table className="min-w-full bg-white dark:bg-gray-800 rounded-lg shadow">
+          <table className="min-w-full bg-white rounded-lg shadow">
             <thead>
-              <tr className="border-b border-gray-300 dark:border-gray-700">
-                <th className="text-left py-3 px-6">Doctor ID</th>
-                <th className="text-left py-3 px-6">Date</th>
-                <th className="text-left py-3 px-6">Phone</th>
-                <th className="text-left py-3 px-6">Status</th>
-                <th className="text-left py-3 px-6">Note</th>
+              <tr className="border-b">
+                <th className="py-3 px-6">Doctor ID</th>
+                <th className="py-3 px-6">Date</th>
+                <th className="py-3 px-6">Phone</th>
+                <th className="py-3 px-6">Status</th>
               </tr>
             </thead>
             <tbody>
-              {appointments.map((appt, ind) => (
-                <tr key={appt._id} className="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700">
+              {appointments.map((appt) => (
+                <tr key={appt._id} className="border-b hover:bg-gray-100">
                   <td className="py-3 px-6">{appt.doctorId}</td>
                   <td className="py-3 px-6">{formatDateTime(appt.date)}</td>
                   <td className="py-3 px-6">{appt.phone}</td>
-                  <td className={`py-3 px-6 font-semibold ${appt.status === "confirmed" ? "text-green-600" : appt.status === "pending" ? "text-yellow-600" : "text-red-600"}`}>
-                    {appt.status || "pending"}
-                  </td>
-                  <td className="py-3 px-6">{appt.note || "-"}</td>
+                  <td className="py-3 px-6">{appt.status}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-          {appointments.map((appt, ind) => (
-            <div key={appt._id} className="border rounded-lg p-4 shadow-md bg-white dark:bg-gray-800">
-              <p><strong>Doctor ID:</strong> {appt.doctorId}</p>
-              <p><strong>Date:</strong> {formatDateTime(appt.date)}</p>
-              <p><strong>Phone:</strong> {appt.phone}</p>
-              <p><strong>Status:</strong> <span className={`font-semibold ${appt.status === "confirmed" ? "text-green-600" : appt.status === "pending" ? "text-yellow-600" : "text-red-600"}`}>{appt.status || "pending"}</span></p>
-              {appt.note && <p><strong>Note:</strong> {appt.note}</p>}
-            </div>
-          ))}
         </div>
       )}
 
-      {/* ---------- Ambulance Bookings Section ---------- */}
+      {/* ---------- Ambulance Section ---------- */}
       <h2 className="text-2xl font-semibold mb-4 text-center">My Ambulance Bookings</h2>
-
       {ambulanceError && <p className="text-red-600 text-center mb-4">{ambulanceError}</p>}
-
-      {ambulances.length === 0 && !ambulanceError ? (
-        <p className="text-center">No ambulance bookings found.</p>
-      ) : view === "table" ? (
-        <div className="overflow-x-auto">
-          <table className="min-w-full bg-white dark:bg-gray-800 rounded-lg shadow">
+      {ambulances.length === 0 ? (
+        <p className="text-center mb-10">No ambulance bookings found.</p>
+      ) : (
+        <div className="overflow-x-auto mb-10">
+          <table className="min-w-full bg-white rounded-lg shadow">
             <thead>
-              <tr className="border-b border-gray-300 dark:border-gray-700">
-                <th className="text-left py-3 px-6">Ambulance ID</th>
-                <th className="text-left py-3 px-6">Date & Time</th>
-                <th className="text-left py-3 px-6">Pickup Location</th>
-                <th className="text-left py-3 px-6">Drop Location</th>
-                <th className="text-left py-3 px-6">Status</th>
+              <tr className="border-b">
+                <th className="py-3 px-6">Ambulance ID</th>
+                <th className="py-3 px-6">Date</th>
+                <th className="py-3 px-6">Address</th>
               </tr>
             </thead>
             <tbody>
-              {ambulances.map((amb, ind) => (
-                <tr key={amb._id} className="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700">
-                  <td className="py-3 px-6">A5{ind + 1}</td>
+              {ambulances.map((amb, i) => (
+                <tr key={amb._id} className="border-b hover:bg-gray-100">
+                  <td className="py-3 px-6">A5{i + 1}</td>
                   <td className="py-3 px-6">{formatDateTime(amb.createdAt)}</td>
                   <td className="py-3 px-6">{amb.address}</td>
-                  <td className="py-3 px-6">Doctors Medical</td>
-                  <td className={`py-3 px-6 font-semibold ${amb.status === "confirmed" ? "text-green-600" : amb.status === "pending" ? "text-yellow-600" : "text-red-600"}`}>
-                    {amb.status || "pending"}
-                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+      )}
+
+      {/* ---------- Prescription Section ---------- */}
+      <h2 className="text-2xl font-semibold mb-4 text-center">My Prescriptions</h2>
+      {prescriptionError && <p className="text-red-600 text-center mb-4">{prescriptionError}</p>}
+      {prescriptions.length === 0 ? (
+        <p className="text-center">No prescriptions found.</p>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {ambulances.map((amb, ind) => (
-            <div key={amb._id} className="border rounded-lg p-4 shadow-md bg-white dark:bg-gray-800">
-              <p><strong>Ambulance ID:</strong> A5{ind + 1}</p>
-              <p><strong>Date & Time:</strong> {formatDateTime(amb.createdAt)}</p>
-              <p><strong>Pickup:</strong> {amb.pickupLocation}</p>
-              <p><strong>Drop:</strong> {amb.dropLocation}</p>
-              <p><strong>Status:</strong> <span className={`font-semibold ${amb.status === "confirmed" ? "text-green-600" : amb.status === "pending" ? "text-yellow-600" : "text-red-600"}`}>{amb.status || "pending"}</span></p>
-            </div>
-          ))}
+        <div className="overflow-x-auto">
+          <table className="min-w-full bg-white rounded-lg shadow">
+            <thead>
+              <tr className="border-b">
+                <th className="py-3 px-6">Doctor</th>
+        
+                
+                <th className="py-3 px-6">Date</th>
+                <th className="py-3 px-6">Download PDF</th>
+               
+              </tr>
+            </thead>
+            <tbody>
+              {prescriptions.map((p) => (
+                <tr key={p._id} className="border-b hover:bg-gray-100">
+                  <td className="py-3 px-6">{p.doctorName}</td>
+                  
+                  
+                  <td className="py-3 px-6">{formatDateTime(p.createdAt)}</td>
+                  <td className="py-3 px-6">
+                    <button
+                      onClick={() => downloadPrescriptionPDF(p)}
+                      className="bg-blue-600 text-white px-3 py-1 rounded"
+                    >
+                     PrescriptionPDF
+                    </button>
+                  </td>
+                 
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </div>
