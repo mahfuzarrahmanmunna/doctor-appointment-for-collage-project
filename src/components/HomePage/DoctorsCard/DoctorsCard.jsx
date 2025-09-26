@@ -7,14 +7,14 @@ export default function DoctorsCard({ doctor }) {
   return (
     <Card className="shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition-shadow duration-300 bg-white dark:bg-gray-800">
       {/* Doctor Image */}
-      <div className="relative w-full h-56">
+      <div className="relative w-full h-[300px] py-2 px-5 ">
         <img
           src={
             doctor.profilePicture ||
             "https://starhospitalsproduction.s3.amazonaws.com/dZmAgKYV2eCfSV8tqxqzOxDYrEqmkfFrnoel3pVo.jpg"
           }
           alt={doctor.name}
-          className="w-full h-full object-cover"
+          className="w-full h-full -mr-11"
         />
       </div>
 
@@ -31,8 +31,8 @@ export default function DoctorsCard({ doctor }) {
 
         {/* Experience */}
         {doctor.experience && (
-          <p className="text-xs text-gray-500 dark:text-gray-400">
-            Experience: {doctor.experience} years
+          <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2">
+            Experience: {doctor.experience} 
           </p>
         )}
 

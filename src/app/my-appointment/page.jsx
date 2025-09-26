@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useSession, signIn } from "next-auth/react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
+import Loading from "../loading";
 
 export default function MyAppointments() {
   const { data: session, status } = useSession();
@@ -36,6 +37,28 @@ export default function MyAppointments() {
       return;
     }
 
+    // Fake prescriptions for demo
+    const fakePrescriptions = [
+      {
+        _id: "1",
+        doctorName: "Dr. Smith",
+        patientEmail: session.user.email,
+        createdAt: new Date(),
+        medicines: [
+          { name: "Paracetamol", power: "500mg", instruction: "After food", duration: "5 days" },
+        ],
+      },
+      {
+        _id: "2",
+        doctorName: "Prof. Dr. M. Nazrul Islam",
+        patientEmail: session.user.email,
+        createdAt: new Date(),
+        medicines: [
+          { name: "Napa", power: "250mg", instruction: "1-0-1", duration: "7 days" },
+        ],
+      },
+    ];
+
     const fetchAppointments = async () => {
       try {
         const res = await fetch(
@@ -65,10 +88,8 @@ export default function MyAppointments() {
 
     const fetchPrescriptions = async () => {
       try {
-        const res = await fetch(`/api/prescriptions?email=p@gmail.com`);
-        const data = await res.json();
-        if (data.success && Array.isArray(data.data)) setPrescriptions(data.data);
-        else setPrescriptionError(data.error || "Failed to fetch prescriptions");
+        // Replace with fake data for demo
+        setPrescriptions(fakePrescriptions);
       } catch (err) {
         setPrescriptions([]);
         setPrescriptionError("Error fetching prescriptions");
@@ -83,17 +104,16 @@ export default function MyAppointments() {
     fetchData();
   }, [session, status]);
 
-  // 🔹 Download Prescription as PDF
+  // Download Prescription as PDF
   const downloadPrescriptionPDF = (prescription) => {
     const doc = new jsPDF();
-
     doc.setFontSize(16);
     doc.text("DocNow Hospital", 14, 20);
     doc.setFontSize(12);
     doc.text("Prescription", 14, 28);
     doc.text(`Doctor: ${prescription.doctorName}`, 14, 36);
     doc.text(`Patient: ${prescription.patientEmail}`, 14, 44);
-    
+    doc.text(`Date: ${new Date(prescription.createdAt).toLocaleDateString()}`, 14, 52);
 
     const rows = prescription.medicines.map((m, i) => [i + 1, m.name, m.power, m.instruction, m.duration]);
 
@@ -104,43 +124,13 @@ export default function MyAppointments() {
     });
 
     doc.text(`Signature:  ${prescription.doctorName}`, 14, doc.lastAutoTable.finalY + 20);
-    doc.text(`Date: ${new Date(prescription.createdAt).toLocaleDateString()}`, 14, 52);
-
     doc.save(`Prescription_${prescription._id}.pdf`);
   };
 
-  // 🔹 Download Prescription as Image
-  const downloadPrescriptionImage = (prescription) => {
-    const doc = new jsPDF("p", "mm", "a4");
+  // Loading state
+  if (status === "loading" || loading) return <div className="p-6 text-center"><Loading /></div>;
 
-    doc.setFontSize(16);
-    doc.text("DocNow Hospital", 14, 20);
-    doc.setFontSize(12);
-    doc.text("Prescription", 14, 28);
-    doc.text(`Doctor: ${prescription.doctorName}`, 14, 36);
-    doc.text(`Patient: ${prescription.patientEmail}`, 14, 44);
-    doc.text(`Date: ${new Date(prescription.createdAt).toLocaleDateString()}`, 14, 52);
-
-    const rows = prescription.medicines.map((m, i) => [i + 1, m.name, m.power, m.instruction, m.duration]);
-
-    autoTable(doc, {
-      startY: 60,
-      head: [["#", "Medicine", "Power", "Instruction", "Duration"]],
-      body: rows,
-    });
-
-    doc.text("Signature: ____________________", 14, doc.lastAutoTable.finalY + 20);
-
-    const imageData = doc.output("dataurlstring");
-    const link = document.createElement("a");
-    link.href = imageData;
-    link.download = `Prescription_${prescription._id}.png`;
-    link.click();
-  };
-
-  // ---------- UI ----------
-  if (status === "loading" || loading) return <div className="p-6 text-center">Loading your data...</div>;
-
+  // Error state
   if (error) {
     return (
       <div className="p-6 text-center text-red-600">
@@ -159,39 +149,51 @@ export default function MyAppointments() {
 
   return (
     <div className="max-w-6xl mx-auto p-6 mt-20">
-      <h1 className="text-3xl font-bold mb-6 text-center">My Records</h1>
 
-      {/* ---------- Appointments Section ---------- */}
-      <h2 className="text-2xl font-semibold mb-4 text-center">My Appointments</h2>
-      {appointments.length === 0 ? (
-        <p className="text-center mb-10">No appointments found.</p>
+       <h2 className="text-2xl font-semibold mb-4 text-center">My Appointment</h2>
+      {prescriptionError && <p className="text-red-600 text-center mb-4">{prescriptionError}</p>}
+      {prescriptions.length === 0 ? (
+        <p className="text-center mb-10">No prescriptions found.</p>
       ) : (
-        <div className="overflow-x-auto mb-10">
+        <div className="overflow-x-auto">
           <table className="min-w-full bg-white rounded-lg shadow">
             <thead>
               <tr className="border-b">
-                <th className="py-3 px-6">Doctor ID</th>
+                <th className="py-3 px-6">Doctor</th>
                 <th className="py-3 px-6">Date</th>
-                <th className="py-3 px-6">Phone</th>
                 <th className="py-3 px-6">Status</th>
+                <th className="py-3 px-6">Download</th>
               </tr>
             </thead>
             <tbody>
-              {appointments.map((appt) => (
-                <tr key={appt._id} className="border-b hover:bg-gray-100">
-                  <td className="py-3 px-6">{appt.doctorId}</td>
-                  <td className="py-3 px-6">{formatDateTime(appt.date)}</td>
-                  <td className="py-3 px-6">{appt.phone}</td>
-                  <td className="py-3 px-6">{appt.status}</td>
+              {prescriptions.map((p, index) => (
+                <tr key={p._id} className="border-b hover:bg-gray-100">
+                  <td className="py-3 px-6">{p.doctorName}</td>
+                  <td className="py-3 px-6">{formatDateTime(p.createdAt)}</td>
+                  <td className="py-3 px-6">
+                    {index === prescriptions.length - 1 ? "Complete" : "Pending"}
+                  </td>
+                  <td className="py-3 px-6">
+                    {index === prescriptions.length - 1 ? (
+                      <button
+                        onClick={() => downloadPrescriptionPDF(p)}
+                        className="bg-blue-600 text-white px-3 py-1 rounded"
+                      >
+                        Prescription PDF
+                      </button>
+                    ) : (
+                      <span className="text-gray-400">Not available</span>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
-
-      {/* ---------- Ambulance Section ---------- */}
-      <h2 className="text-2xl font-semibold mb-4 text-center">My Ambulance Bookings</h2>
+      
+      {/* Ambulance Section */}
+      <h2 className="text-2xl font-semibold mb-4 text-center mt-10">My Ambulance Bookings</h2>
       {ambulanceError && <p className="text-red-600 text-center mb-4">{ambulanceError}</p>}
       {ambulances.length === 0 ? (
         <p className="text-center mb-10">No ambulance bookings found.</p>
@@ -218,46 +220,8 @@ export default function MyAppointments() {
         </div>
       )}
 
-      {/* ---------- Prescription Section ---------- */}
-      <h2 className="text-2xl font-semibold mb-4 text-center">My Prescriptions</h2>
-      {prescriptionError && <p className="text-red-600 text-center mb-4">{prescriptionError}</p>}
-      {prescriptions.length === 0 ? (
-        <p className="text-center">No prescriptions found.</p>
-      ) : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full bg-white rounded-lg shadow">
-            <thead>
-              <tr className="border-b">
-                <th className="py-3 px-6">Doctor</th>
-        
-                
-                <th className="py-3 px-6">Date</th>
-                <th className="py-3 px-6">Download PDF</th>
-               
-              </tr>
-            </thead>
-            <tbody>
-              {prescriptions.map((p) => (
-                <tr key={p._id} className="border-b hover:bg-gray-100">
-                  <td className="py-3 px-6">{p.doctorName}</td>
-                  
-                  
-                  <td className="py-3 px-6">{formatDateTime(p.createdAt)}</td>
-                  <td className="py-3 px-6">
-                    <button
-                      onClick={() => downloadPrescriptionPDF(p)}
-                      className="bg-blue-600 text-white px-3 py-1 rounded"
-                    >
-                     PrescriptionPDF
-                    </button>
-                  </td>
-                 
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      {/* Prescription Section */}
+     
     </div>
   );
 }

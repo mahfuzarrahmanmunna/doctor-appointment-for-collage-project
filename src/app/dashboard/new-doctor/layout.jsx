@@ -1,6 +1,6 @@
 "use client";
 
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -14,6 +14,7 @@ import {
   Clock,
   UserCog,
   LogOut,
+  Home,
 } from "lucide-react";
 
 export default function DoctorDashboardLayout({ children }) {
@@ -21,12 +22,16 @@ export default function DoctorDashboardLayout({ children }) {
   const pathname = usePathname();
 
   if (status === "loading") {
-    return <div className="flex flex-col justify-center items-center h-screen bg-gray-50">
-      {/* Spinner */}
-      <div className="w-16 h-16 border-4 border-green-500 border-dashed rounded-full animate-spin mb-4"></div>
-      {/* Text */}
-      <p className="text-gray-700 text-lg font-medium">Loading, please wait...</p>
-    </div>
+    return (
+      <div className="flex flex-col justify-center items-center h-screen bg-gray-50">
+        {/* Spinner */}
+        <div className="w-16 h-16 border-4 border-green-500 border-dashed rounded-full animate-spin mb-4"></div>
+        {/* Text */}
+        <p className="text-gray-700 text-lg font-medium">
+          Loading, please wait...
+        </p>
+      </div>
+    );
   }
 
   if (!session) {
@@ -39,11 +44,22 @@ export default function DoctorDashboardLayout({ children }) {
 
   const menuItems = [
     { label: "Overview", href: "/dashboard/new-doctor", icon: LayoutDashboard },
-    { label: "Appointments", href: "/dashboard/new-doctor/appointments", icon: CalendarDays },
+    {
+      label: "Appointments",
+      href: "/dashboard/new-doctor/appointments",
+      icon: CalendarDays,
+    },
     { label: "Patients", href: "/dashboard/new-doctor/patients", icon: Users },
-    { label: "Payments", href: "/dashboard/new-doctor/payments", icon: CreditCard },
-
-
+    {
+      label: "Payments",
+      href: "/dashboard/new-doctor/payments",
+      icon: CreditCard,
+    },
+     {
+      label: "Back Home",
+      href: "/",
+      icon: Home,
+    },
   ];
 
   return (
@@ -60,10 +76,11 @@ export default function DoctorDashboardLayout({ children }) {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`flex items-center gap-3 p-2 rounded-lg transition text-[16px] font-semibold ${isActive
+                  className={`flex items-center gap-3 p-2 rounded-lg transition text-[16px] font-semibold ${
+                    isActive
                       ? "bg-blue-100 text-blue-600 font-medium"
                       : "hover:bg-blue-50 hover:text-blue-600"
-                    }`}
+                  }`}
                 >
                   <Icon size={20} />
                   <span>{item.label}</span>
@@ -77,7 +94,9 @@ export default function DoctorDashboardLayout({ children }) {
         <div className="mt-auto">
           <button
             className="flex items-center gap-3 p-2 w-full text-left rounded-lg hover:bg-red-50 hover:text-red-600 transition"
-            onClick={() => console.log("TODO: add logout")}
+            onClick={() => {
+              signOut();
+            }}
           >
             <LogOut size={20} />
             <span>Logout</span>

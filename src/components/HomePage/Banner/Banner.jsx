@@ -35,7 +35,7 @@ useEffect(() => {
   };
 
   const settings = {
-    dots: true,
+    dots: false,
     infinite: true,
     speed: 500,
     slidesToShow: 1,
@@ -59,10 +59,10 @@ useEffect(() => {
       {/* Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
 
-      <div className="relative w-full  max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+      <div className="relative w-full px-6 max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
         {/* Left Text */}
-        <div className="text-white text-center md:text-left max-w- space-y-6">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold drop-shadow-md leading-snug">
+        <div className="text-white text-center md:text-left md:w-[70%] space-y-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-20 drop-shadow-md leading-snug">
             <span className="text-green-400">Your Wellbeing,</span>
             Our Commitment
           </h1>
@@ -79,7 +79,7 @@ useEffect(() => {
         </div>
 
         {/* Right Doctor Cards Carousel */}
-        <div className="w-full md:w-[400px]">
+        <div className="w-full md:w-[30%]">
           <Slider {...settings}>
             {doctors.map(doc => (
                             <DoctorsCard key={doc._id} doctor={doc} />

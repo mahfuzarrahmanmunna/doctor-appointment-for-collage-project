@@ -134,7 +134,7 @@ export default function DoctorDetails() {
               "https://starhospitalsproduction.s3.amazonaws.com/dZmAgKYV2eCfSV8tqxqzOxDYrEqmkfFrnoel3pVo.jpg"
             }
             alt={doctor.name}
-            className="w-full h-64 rounded-xl mb-4 object-cover"
+            className="w-full h-[300px] rounded-xl mb-4 "
           />
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
             {doctor.name}

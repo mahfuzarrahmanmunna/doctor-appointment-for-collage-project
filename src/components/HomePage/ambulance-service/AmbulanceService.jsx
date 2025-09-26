@@ -10,7 +10,7 @@ const AmbulanceService = () => {
   const router = useRouter();
 
   return (
-    <div className="max-w-7xl mx-auto">
+    <div className="max-w-7xl mx-auto px-5">
       <div className="grid md:grid-cols-2 gap-10 items-center bg-white shadow-lg rounded-2xl p-6">
         {/* Left Content */}
         <div>
@@ -23,10 +23,10 @@ const AmbulanceService = () => {
             priority. Fast response, reliable, and always ready to help.
           </p>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 flex-wrap">
             <button
               onClick={() => router.push("/ambulance-booking")}
-              className="bg-red-600 cursor-pointer text-white px-6 py-2 rounded-lg shadow-md hover:bg-red-700 transition"
+              className="bg-green-600 cursor-pointer text-white px-6 py-2 rounded-lg shadow-md hover:bg-red-700 transition"
             >
               Emergency Book Now
             </button>

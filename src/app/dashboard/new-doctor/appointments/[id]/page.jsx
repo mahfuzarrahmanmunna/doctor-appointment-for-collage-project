@@ -1,7 +1,11 @@
 "use client"
 import React, { useState } from "react";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation"; // ✅ router import
 
 const Prescription = () => {
+  const router = useRouter(); // ✅ router init
+
   const patient = {
     name: "John Doe",
     age: 32,
@@ -51,13 +55,17 @@ const Prescription = () => {
 
       const data = await res.json();
       if (data.success) {
-        alert("Prescription sent successfully!");
+        setMedicines([]);
+        toast.success("Successfully Sent Prescription");
+
+        // ✅ redirect to overview page
+        router.push("/dashboard/new-doctor"); 
       } else {
-        alert("Error: " + data.message);
+        toast.error("Error: " + data.message);
       }
     } catch (error) {
       console.error(error);
-      alert("Server error");
+      toast.error("Server error");
     } finally {
       setLoading(false);
     }
@@ -148,7 +156,7 @@ const Prescription = () => {
       {/* Footer */}
       <div className="mt-8">
         <p className="mt-10"><strong>Signature:</strong>{" "}
-          {done ? <span className="italic">Dr. Bina Pandey</span> : "__________________"}
+          {done ? <span className="italic">Prof. Dr. M. Nazrul Islam</span> : "__________________"}
         </p>
       </div>
 

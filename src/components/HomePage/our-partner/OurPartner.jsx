@@ -11,7 +11,7 @@ const Partners = () => {
   }, []);
 
   return (
-    <div className="max-w-7xl mx-auto py-10">
+    <div className="max-w-7xl mx-auto py-10 px-4">
       <h2 className="text-2xl font-bold text-center">Our Partners</h2>
       <p className="text-center text-gray-500 mb-6">
         We pride in ourselves for some of our partners
@@ -24,7 +24,7 @@ const Partners = () => {
              title={partner.name}
             className="relative group flex items-center justify-center rounded-lg bg-white p-6 transition"
           >
-            <div  className="absolute inset-0 rounded-lg border-2 border-transparent group-hover:border-blue-500 group-hover:animate-pulse pointer-events-none"></div>
+            <div  className="absolute inset-0 rounded-lg border-2 border-transparent  group-hover:animate-pulse pointer-events-none"></div>
 
             <img
               src={partner.logo}

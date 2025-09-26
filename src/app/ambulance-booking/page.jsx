@@ -77,12 +77,12 @@ const AmbulanceBooking = () => {
     <div className="max-w-7xl mx-auto mt-24 mb-12 p-6">
       <div className="grid md:grid-cols-2 gap-12 bg-white shadow-lg rounded-2xl overflow-hidden">
         {/* Left Image + Details */}
-        <div className="relative w-full h-[400px] md:h-auto">
+        <div className="relative w-full  md:h-auto">
           <img
             src="https://i.ibb.co/N2xn55sR/road-ambulance.webp"
             alt="Ambulance Service"
             fill
-            className="object-cover"
+            className="h-full"
           />
           <div className="absolute bottom-6 left-6 bg-white/90 dark:bg-gray-900/80 p-4 max-w-lg">
             <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">
@@ -152,7 +152,7 @@ const AmbulanceBooking = () => {
 
             <button
               type="submit"
-              className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg mt-2"
+              className="px-6 py-3 bg-green-600 hover:bg-red-700 text-white font-medium rounded-lg mt-2"
             >
               Confirm Booking
             </button>
