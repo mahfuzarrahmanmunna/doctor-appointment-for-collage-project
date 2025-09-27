@@ -21,7 +21,7 @@ const CounDwon = () => {
 
             <div className="mt-4">
               <Button
-                onClick={() => window.location.assign("/contact")}
+                onClick={() => window.location.assign("/contact-us")}
                 className="bg-green-600 hover:bg-green-700 text-white"
               >
                 Contact Us

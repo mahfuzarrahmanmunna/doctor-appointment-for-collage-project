@@ -4,32 +4,32 @@ import React from "react";
 import { Phone, Mail, MapPin, MessageSquare } from "lucide-react";
 import { motion } from "framer-motion";
 
- const contacts = [
-    {
-      icon: <Phone className="h-8 w-8 text-green-600 dark:text-green-400" />,
-      title: "Call Us",
-      info: "+880 1234 567 890",
-      link: "tel:+8801234567890",
-    },
-    {
-      icon: <Mail className="h-8 w-8 text-green-600 dark:text-green-400" />,
-      title: "Email",
-      info: "support@docnow.com",
-      link: "mailto:support@docnow.com",
-    },
-    {
-      icon: <MapPin className="h-8 w-8 text-green-600 dark:text-green-400" />,
-      title: "Office",
-      info: "123 Health Street, Dhaka, Bangladesh",
-      link: "https://goo.gl/maps/your-office-location",
-    },
-    {
-      icon: <MessageSquare className="h-8 w-8 text-green-600 dark:text-green-400" />,
-      title: "WhatsApp",
-      info: "+880 1987 654 321",
-      link: "https://wa.me/8801987654321",
-    },
-  ];
+const contacts = [
+  {
+    icon: <Phone className="h-8 w-8 text-green-600 dark:text-green-400" />,
+    title: "Call Us",
+    info: "+880 1234 567 890",
+    link: "tel:+8801234567890",
+  },
+  {
+    icon: <Mail className="h-8 w-8 text-green-600 dark:text-green-400" />,
+    title: "Email",
+    info: "support@docnow.com",
+    link: "mailto:support@docnow.com",
+  },
+  {
+    icon: <MapPin className="h-8 w-8 text-green-600 dark:text-green-400" />,
+    title: "Office",
+    info: "123 Health Street, Dhaka, Bangladesh",
+    link: "https://goo.gl/maps/your-office-location",
+  },
+  {
+    icon: <MessageSquare className="h-8 w-8 text-green-600 dark:text-green-400" />,
+    title: "WhatsApp",
+    info: "+880 1987 654 321",
+    link: "https://wa.me/8801987654321",
+  },
+];
 
 export default function page() {
   return (

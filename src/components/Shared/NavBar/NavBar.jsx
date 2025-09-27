@@ -33,6 +33,7 @@ export default function Navbar() {
     { name: "Services", href: "/services" },
     { name: "All Doctors", href: "/doctors" },
     { name: "Contact", href: "/contact-us" },
+    { name: "AI", href: "/health-assistant" },
   ];
 
   const isActive = (href) => pathname === href;

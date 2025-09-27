@@ -1,5 +1,6 @@
 ignoredBuiltDependencies:
   - bcrypt
+  - core-js
 
 onlyBuiltDependencies:
   - '@tailwindcss/oxide'

@@ -6,7 +6,7 @@ const DoctorCard = ({ doctor }) => {
 
   return (
     <div className="w-full max-w-2xl bg-gradient-to-br from-white to-gray-50 shadow-2xl rounded-4xl p-10 border border-gray-200 hover:scale-105 transition-transform duration-300">
-      
+
       <div className="flex items-center space-x-8">
         <Image
           src={doctor.profilePicture}
