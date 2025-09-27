@@ -20,7 +20,7 @@ export default function Navbar() {
       window.addEventListener("scroll", handleScroll);
       return () => window.removeEventListener("scroll", handleScroll);
     } else {
-      setScrolled(true); // অন্য সব page এ সবসময় white bg
+      setScrolled(true);
     }
   }, [pathname]);
 
@@ -31,8 +31,8 @@ export default function Navbar() {
   const links = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "#contact" },
+    { name: "All Doctors", href: "/doctors" },
+    { name: "Contact", href: "/contact-us" },
   ];
 
   const isActive = (href) => pathname === href;
@@ -52,13 +52,12 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 
-      ${
-        pathname === "/"
+      ${pathname === "/"
           ? scrolled
             ? "bg-white shadow-md"
             : "bg-transparent text-white"
           : "bg-white shadow-md"
-      }`}
+        }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between h-16 px-4">
         {/* Logo */}
@@ -72,15 +71,14 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm lg:text-base transition font-medium ${
-                isActive(link.href)
-                  ? "text-green-700 dark:text-green-400 font-semibold"
-                  : pathname === "/"
+              className={`text-sm lg:text-base transition font-medium ${isActive(link.href)
+                ? "text-green-700 dark:text-green-400 font-semibold"
+                : pathname === "/"
                   ? scrolled
                     ? "text-black hover:text-green-600"
                     : "text-white hover:text-green-600"
                   : "text-black hover:text-green-600"
-              }`}
+                }`}
             >
               {link.name}
             </Link>
@@ -166,11 +164,10 @@ export default function Navbar() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`block px-2 py-1 rounded ${
-                      isActive(link.href)
-                        ? "bg-green-100 dark:bg-green-700 font-semibold"
-                        : "hover:bg-green-100 dark:hover:bg-gray-700"
-                    }`}
+                    className={`block px-2 py-1 rounded ${isActive(link.href)
+                      ? "bg-green-100 dark:bg-green-700 font-semibold"
+                      : "hover:bg-green-100 dark:hover:bg-gray-700"
+                      }`}
                   >
                     {link.name}
                   </Link>

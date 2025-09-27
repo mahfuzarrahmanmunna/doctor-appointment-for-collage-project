@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import Swal from "sweetalert2";
 import { useSession } from "next-auth/react"; // Firebase/NextAuth session
 
@@ -9,19 +8,20 @@ const AmbulanceBooking = () => {
   const { data: session } = useSession(); // get logged-in user
   const [form, setForm] = useState({
     name: "",
+    email: "",
     phone: "",
     address: "",
     emergencyType: "",
     notes: "",
   });
 
- // Pre-fill form when session available
+  // Pre-fill form when session available
   useEffect(() => {
     if (session) {
       setForm((prev) => ({
         ...prev,
         name: session.user?.name || "",
-        email: session.user?.email || "",   
+        email: session.user?.email || "",
         phone: session.user?.phone || "",
         address: session.user?.address || "",
       }));
@@ -51,7 +51,7 @@ const AmbulanceBooking = () => {
         });
         setForm({
           name: session?.user?.name || "",
-          email: session?.user?.email|| "",
+          email: session?.user?.email || "",
           phone: session?.user?.phone || "",
           address: session?.user?.address || "",
           emergencyType: "",
@@ -77,11 +77,10 @@ const AmbulanceBooking = () => {
     <div className="max-w-7xl mx-auto mt-24 mb-12 p-6">
       <div className="grid md:grid-cols-2 gap-12 bg-white shadow-lg rounded-2xl overflow-hidden">
         {/* Left Image + Details */}
-        <div className="relative w-full  md:h-auto">
+        <div className="relative w-full md:h-auto">
           <img
             src="https://i.ibb.co/N2xn55sR/road-ambulance.webp"
             alt="Ambulance Service"
-            fill
             className="h-full"
           />
           <div className="absolute bottom-6 left-6 bg-white/90 dark:bg-gray-900/80 p-4 max-w-lg">

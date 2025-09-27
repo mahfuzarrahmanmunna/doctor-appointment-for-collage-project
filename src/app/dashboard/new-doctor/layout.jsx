@@ -55,7 +55,7 @@ export default function DoctorDashboardLayout({ children }) {
       href: "/dashboard/new-doctor/payments",
       icon: CreditCard,
     },
-     {
+    {
       label: "Back Home",
       href: "/",
       icon: Home,
@@ -76,11 +76,10 @@ export default function DoctorDashboardLayout({ children }) {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`flex items-center gap-3 p-2 rounded-lg transition text-[16px] font-semibold ${
-                    isActive
+                  className={`flex items-center gap-3 p-2 rounded-lg transition text-[16px] font-semibold ${isActive
                       ? "bg-blue-100 text-blue-600 font-medium"
                       : "hover:bg-blue-50 hover:text-blue-600"
-                  }`}
+                    }`}
                 >
                   <Icon size={20} />
                   <span>{item.label}</span>

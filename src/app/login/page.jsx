@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react";
+import React, { useEffect } from "react";
 
 // import Navbar from "@/components/Shared/NavBar/NavBar";
 // import Footer from "@/components/Shared/Footer/Footer";
@@ -26,20 +26,23 @@ export default function LoginPage() {
       <p className="text-gray-700 text-lg font-medium">Loading, please wait...</p>
     </div>
   }
-  // if (session) {
-  //   if (session?.user?.role = "Patient") {
-  //     router.push("/");
-  //   }
-  //   else if (session?.user?.role = "Doctor") {
-  //     router.push("/dashboard/new-doctor");
-  //   }
-  //   else if (session?.user?.role = "Admin") {
-  //     router.push("/dashboard/patient");
-  //   } 
-  // }
-  if (session) {
-    router.push("/");
-  }
+
+  useEffect(() => {
+    // if (session) {
+    //   router.push("/");
+    // }
+    if (session) {
+      if (session?.user?.role === "Patient") {
+        router.push("/");
+      }
+      else if (session?.user?.role === "Doctor") {
+        router.push("/dashboard/new-doctor");
+      }
+      else if (session?.user?.role === "Admin") {
+        router.push("/dashboard/patient");
+      }
+    }
+  }, [session, router])
 
   const handleSubmit = async (e) => {
     e.preventDefault();

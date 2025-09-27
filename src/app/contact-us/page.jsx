@@ -7,8 +7,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-// import "leaflet/dist/leaflet.css";
-// import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
 
 // Fix Leaflet marker icon issue
 delete L.Icon.Default.prototype._getIconUrl;
@@ -39,7 +39,7 @@ export default function ContactUs() {
   };
 
   return (
-    <section id="contact" className="py-20 scroll-mt-20">
+    <section id="contact" className="py-20 scroll-mt-20 bg-gray-50 dark:bg-gray-900">
       <div className="container mx-auto px-6 md:px-12 lg:px-24">
         <h2 className="text-4xl md:text-5xl font-extrabold text-center text-green-700 dark:text-green-400 mb-4">
           Contact Us
@@ -96,7 +96,7 @@ export default function ContactUs() {
 
                 <Button
                   type="submit"
-                  className="bg-primary text-white font-semibold py-2 rounded-md mt-4 cursor-pointer"
+                  className="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-md mt-4 cursor-pointer transition-all duration-300"
                 >
                   Send Message
                 </Button>
@@ -127,21 +127,23 @@ export default function ContactUs() {
         </div>
 
         {/* Map Section */}
-        <Card className="overflow-hidden shadow-md border border-green-100 dark:border-gray-700">
+        <Card className="overflow-hidden shadow-lg border border-green-100 dark:border-gray-700 rounded-2xl">
           <CardContent className="p-0">
             <MapContainer
-              center={[25.751, 89.2445]}
-              zoom={16}
+              center={[25.751003, 89.239961]} // Rangpur Medical College location
+              zoom={17}
               scrollWheelZoom={false}
-              className="w-full h-[400px] rounded-lg z-10"
+              className="w-full h-[450px] rounded-2xl z-10"
             >
+              {/* Beautiful dark/light style map */}
               <TileLayer
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
               />
-              <Marker position={[25.751, 89.2445]}>
-                <Popup>
-                  Rangpur Medical College <br /> Rangpur, Bangladesh
+              <Marker position={[25.751003, 89.239961]}>
+                <Popup className="text-center">
+                  <span className="font-semibold">Rangpur Medical College</span> <br />
+                  Rangpur, Bangladesh
                 </Popup>
               </Marker>
             </MapContainer>

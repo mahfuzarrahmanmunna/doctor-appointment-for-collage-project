@@ -9,8 +9,8 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: "/api/:path*", 
-        destination: "https://appointment-management-system-black.vercel.app/api/:path*", // Backend URL
+        source: "/api/:path((?!auth).*)",
+        destination: "https://doctor-appointment-system-ruby-six.vercel.app/api/:path*", // Backend URL
       },
     ];
   },

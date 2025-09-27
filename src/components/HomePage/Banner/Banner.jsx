@@ -10,10 +10,10 @@ import DoctorsCard from "../DoctorsCard/DoctorsCard";
 
 
 const DoctorBannerSlick = () => {
-  
-const [doctors, setDoctors] = useState([]);
 
-useEffect(() => {
+  const [doctors, setDoctors] = useState([]);
+
+  useEffect(() => {
     const fetchDoctors = async () => {
       try {
         const res = await fetch("/api/all-doctor");
@@ -42,8 +42,8 @@ useEffect(() => {
     slidesToScroll: 1,
     centerMode: true,
     centerPadding: "0px",
-    autoplay: true,         
-    autoplaySpeed: 3000, 
+    autoplay: true,
+    autoplaySpeed: 3000,
     responsive: [
       { breakpoint: 1024, settings: { slidesToShow: 2 } },
       { breakpoint: 768, settings: { slidesToShow: 1 } },
@@ -74,7 +74,7 @@ useEffect(() => {
             onClick={() => router.push("/doctors")}
             className="bg-green-600 hover:bg-green-700 text-white mt-4 py-4"
           >
-            Learn More
+            See All Doctors
           </Button>
         </div>
 
@@ -82,7 +82,7 @@ useEffect(() => {
         <div className="w-full md:w-[30%]">
           <Slider {...settings}>
             {doctors.map(doc => (
-                            <DoctorsCard key={doc._id} doctor={doc} />
+              <DoctorsCard key={doc._id} doctor={doc} />
             ))}
           </Slider>
         </div>
